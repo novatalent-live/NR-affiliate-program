@@ -19,9 +19,11 @@ export default function LoginPage() {
 
   function doLogin() {
     // TODO (next phase): replace with Supabase auth + role lookup.
+    // Affiliates land on onboarding first; the onboarding page routes them
+    // to /dashboard once all steps are complete.
     if (kind === "admin") router.push("/admin");
     else if (kind === "newaff") router.push("/apply");
-    else router.push("/dashboard");
+    else router.push("/onboarding");
   }
 
   return (

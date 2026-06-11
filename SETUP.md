@@ -30,9 +30,14 @@ Then invite the other three under **repo → Settings → Collaborators**.
 
 ## 2. Everyone else
 
+Clone **outside OneDrive** (e.g. into `C:\dev\`):
+
 ```bash
-git clone https://github.com/<your-org>/nova-recruiter-affiliate-program.git
+git clone https://github.com/francofiorioli-lab/nova-recruiter-affiliate-program.git
 cd nova-recruiter-affiliate-program
+npm install                 # one time (and again whenever package.json changes)
+npm run dev                 # http://localhost:3000
+
 git checkout -b feature/<yourname>-<thing>
 # ...edit...
 git add -A && git commit -m "what changed"
@@ -40,20 +45,25 @@ git push -u origin feature/<yourname>-<thing>
 # open a Pull Request, review, merge into main
 ```
 
-Pull `main` often: `git checkout main && git pull`.
+Pull `main` often: `git checkout main && git pull` (then `npm install` if deps changed).
 
-## 3. Avoid constant merge conflicts (important)
+## 3. The codebase is split so you don't collide
 
-Right now everything lives in **one HTML file**, so four people editing it will collide constantly. First task before splitting work: refactor into separate files so each person owns different ones, e.g.
+The app is **Next.js (App Router + TypeScript)** — already refactored into separate files so four people can work in parallel without constant conflicts. Each route/area is a different file:
 
 ```
-index.html          (markup + screen containers)
-styles.css          (all CSS)
-data.js             (seed/mock data)
-app.js              (routing, render, actions)
+app/page.tsx           landing
+app/apply/page.tsx     application form
+app/login/page.tsx     login
+app/dashboard/page.tsx affiliate app
+app/admin/page.tsx     admin app
+app/globals.css        all brand CSS
+lib/mock.ts            seed/mock data + types  (swap for Supabase later)
+lib/ui.tsx             shared UI helpers (KPI, tags, charts)
+components/            shared top bars
 ```
 
-After that, the division below maps roughly one-owner-per-area.
+Touch shared files (`globals.css`, `lib/`) sparingly and in small PRs — those are the only real collision points.
 
 ## 4. Suggested division of work
 

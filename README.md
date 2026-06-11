@@ -4,32 +4,63 @@ Hackathon project: a recruiter affiliate program for **Nova Recruiter** that let
 
 ## What it is
 
-A single self-contained web app (`nova-recruiter-affiliate-program.html`) on Nova's dark/teal brand, with one login and two roles (Affiliate / Admin) toggled via a top-right switcher. Seeded with realistic demo data.
+A **Next.js (App Router + TypeScript)** web app on Nova's dark/teal brand, with an affiliate role and an admin role. Currently runs on seeded mock data; real auth + database (Supabase) is the next phase.
 
-### Surfaces
-1. **Landing page** — program info, incentives (€75/qualified lead, 20% recurring), how-it-works, partner tiers (Bronze/Silver/Gold), FAQ, CTA.
-2. **Onboarding funnel** — public application form → admin reviews and accepts/rejects → approved affiliate fills contract inputs and activates. Approval generates a partner agreement.
-3. **Affiliate dashboard** — referral link, referral pipeline, earnings, gamified leaderboard + badges/tier progress.
-4. **Admin side** — program KPIs, applications queue, affiliate CRM, churn radar flagging disengaged affiliates with recommended actions.
+### Surfaces / routes
+| Route | Description |
+|-------|-------------|
+| `/` | Landing — program info, incentives, how-it-works, tiers, FAQ, CTA |
+| `/apply` | Public application form (LinkedIn + background required) |
+| `/login` | Partner login + demo-account quick-fill |
+| `/dashboard` | Affiliate app — overview, referrals, earnings, leaderboard, agreement |
+| `/admin` | Admin app — KPIs, applications queue, affiliate CRM, churn radar, leaderboard |
 
-## Run it
+## Run it locally
 
-It's a single HTML file with no build step. Open `nova-recruiter-affiliate-program.html` in any browser.
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+Requires **Node 18+** (built on Node 24).
+
+## Project structure
+
+```
+app/
+  layout.tsx        root layout (Inter font, metadata)
+  globals.css       all brand CSS (ported from the original prototype)
+  page.tsx          landing page
+  apply/page.tsx    application form
+  login/page.tsx    login
+  dashboard/page.tsx  affiliate app
+  admin/page.tsx    admin app
+components/
+  Topbar.tsx        public top bar
+  AppTopbar.tsx     in-app top bar (role switch + logout)
+lib/
+  mock.ts           seed/mock data + TypeScript types  ← swap for Supabase queries
+  ui.tsx            shared render helpers (KPI, tags, charts, name cells)
+design-reference/   original single-file HTML prototype (reference only)
+```
 
 ## Team workflow
 
-- `main` is the stable branch. Don't commit directly to it.
+- `main` is the stable branch. **Don't commit directly to it.**
 - Each person works on a feature branch: `git checkout -b feature/your-name-thing`
 - Push your branch and open a Pull Request for review before merging into `main`.
-- Pull `main` often to stay in sync: `git checkout main && git pull`.
+- Pull `main` often: `git checkout main && git pull` (then `npm install` if `package.json` changed).
+- Keep the repo **outside OneDrive** (e.g. `C:\dev\nova-affiliate`) — OneDrive corrupts git.
 
 ## Status
 
-Working prototype. Application form has required LinkedIn + background fields; reach buckets are Less than 10 / 10–50 / 50–100 / More than 250; back-to-home buttons on apply/login screens.
+Working Next.js prototype on mock data. All routes build and serve. Next phase: Supabase auth + persistence (application funnel saves, dashboards read live data).
 
 ## Open items
 
+- Wire Supabase: real login (replace the `demo` flow), persist applications, live dashboard data.
 - Decide whether to add a 100–250 network-reach bucket.
 - Wire churn alerts to send real Slack/Gmail nudges.
-- Connect Metabase for live referral/performance data (currently mocked).
+- Connect Metabase / live data for referral/performance metrics.
 - Optional: pitch deck.

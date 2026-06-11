@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Topbar from "@/components/Topbar";
+import Calculator from "@/components/Calculator";
 
 export default function LandingPage() {
   return (
@@ -13,7 +14,7 @@ export default function LandingPage() {
           <h1 className="title">
             Turn the recruiters you know
             <br />
-            into <span className="grad">recurring revenue.</span>
+            into <span className="grad">real revenue.</span>
           </h1>
           <p className="lead">
             Nova Recruiter Partners pays you for every recruiter or hiring team you bring to the
@@ -30,21 +31,56 @@ export default function LandingPage() {
           </div>
           <div className="hero-stats">
             <div>
+              <div className="n">70%</div>
+              <div className="l">Your cut on Starter &amp; Growth</div>
+            </div>
+            <div>
               <div className="n">20%</div>
-              <div className="l">Recurring commission</div>
+              <div className="l">Of annual Enterprise deals</div>
             </div>
             <div>
-              <div className="n">€75</div>
-              <div className="l">Per qualified lead</div>
-            </div>
-            <div>
-              <div className="n">12 mo</div>
-              <div className="l">Cookie + attribution</div>
+              <div className="n">30% off</div>
+              <div className="l">Perk for your referrals</div>
             </div>
             <div>
               <div className="n">800M+</div>
-              <div className="l">Profiles they unlock</div>
+              <div className="l">Profiles Nova unlocks</div>
             </div>
+          </div>
+        </div>
+
+        <div className="section wrap" id="about">
+          <div className="kicker">The product you&apos;ll recommend</div>
+          <h2>What is Nova Recruiter?</h2>
+          <p className="desc">
+            Nova Recruiter is an AI sourcing platform that finds, ranks, and contacts top talent
+            across 800M+ public profiles, so hiring teams book the right candidates in a fraction of
+            the time. Easy to recommend, because it sells itself.
+          </p>
+          <div className="feat3">
+            <div className="step">
+              <div className="num">🔍</div>
+              <h3>Search</h3>
+              <p>Find candidates in plain language across 800M+ profiles, ranked by merit, not keywords.</p>
+            </div>
+            <div className="step">
+              <div className="num">✉️</div>
+              <h3>Outreach</h3>
+              <p>2.5x more replies with multichannel campaigns across LinkedIn, email and Nova, on autopilot.</p>
+            </div>
+            <div className="step">
+              <div className="num">🤖</div>
+              <h3>AI Agents</h3>
+              <p>Screening, outreach and replies run themselves, turning days of work into minutes.</p>
+            </div>
+          </div>
+          <div className="video-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/MlaUjkKVVPg"
+              title="Nova Recruiter"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
         </div>
 
@@ -80,8 +116,8 @@ export default function LandingPage() {
               <div className="num">4</div>
               <h3>Earn</h3>
               <p>
-                Get paid for qualified leads and a recurring share of every account that converts.
-                Track it all in real time.
+                Get a one-time commission for every client that converts: 70% on Starter and Growth,
+                20% on Enterprise. Track it all in real time.
               </p>
             </div>
           </div>
@@ -89,76 +125,91 @@ export default function LandingPage() {
 
         <div className="section wrap" id="earn">
           <div className="kicker">The incentives</div>
-          <h2>Get paid at every stage</h2>
-          <p className="desc">No vanity points. Real money on real outcomes, paid monthly.</p>
+          <h2>Your referrals win. You win.</h2>
+          <p className="desc">No vanity points. Real money for every client you bring, paid monthly.</p>
           <div className="incentive-grid">
             <div className="icard">
-              <div className="ic">🎯</div>
-              <h3>€75 per qualified lead</h3>
+              <div className="ic">🎁</div>
+              <h3>30% off for your referrals</h3>
               <p>
-                Every referred recruiter who books a Nova Recruiter demo and fits our profile earns
-                you a flat bounty, whether or not they buy.
+                Every client you refer gets 30% off their first 3 months on Starter or Growth. A real
+                reason for them to say yes.
               </p>
             </div>
             <div className="icard">
               <div className="ic">💸</div>
-              <h3>20% recurring revenue</h3>
+              <h3>70% on Starter &amp; Growth</h3>
               <p>
-                When your lead becomes a paying customer, you earn 20% of their subscription, every
-                month they stay. Real recurring income.
+                Earn 70% of the first month for every Starter or Growth client that converts. The
+                faster you refer, the faster you earn.
               </p>
             </div>
             <div className="icard">
-              <div className="ic">🚀</div>
-              <h3>Tier bonuses</h3>
+              <div className="ic">🏢</div>
+              <h3>20% of Enterprise deals</h3>
               <p>
-                Hit referral milestones to unlock higher commission rates, quarterly bonuses, and
-                Nova 111 partner recognition.
+                Refer a company that closes an annual Enterprise contract and earn 20% of the deal.
+                Big networks, big payouts.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="section wrap" id="tiers">
-          <div className="kicker">Partner tiers</div>
-          <h2>The more you refer, the more you earn</h2>
-          <div className="tiers">
-            <div className="tier">
-              <div className="tname">Bronze</div>
-              <div className="price">
-                15%<small> /mo</small>
-              </div>
-              <ul>
-                <li>1 to 4 active accounts</li>
-                <li>€75 per qualified lead</li>
-                <li>Real-time dashboard</li>
-                <li>Monthly payouts</li>
-              </ul>
+        <div className="section wrap" id="calc">
+          <div className="kicker">Earnings calculator</div>
+          <h2>See what you could earn</h2>
+          <p className="desc">
+            Pick a plan, set how many clients you&apos;d refer, and watch your payout add up.
+          </p>
+          <Calculator />
+        </div>
+
+        <div className="section wrap" id="proof">
+          <div className="kicker">Why it sells itself</div>
+          <h2>Recruiters already love Nova</h2>
+          <div className="proof-stats">
+            <div>
+              <div className="n">800M+</div>
+              <div className="l">Profiles</div>
             </div>
-            <div className="tier feature">
-              <div className="badge">Most partners</div>
-              <div className="tname">Silver</div>
-              <div className="price">
-                20%<small> /mo</small>
-              </div>
-              <ul>
-                <li>5 to 14 active accounts</li>
-                <li>€100 per qualified lead</li>
-                <li>Quarterly performance bonus</li>
-                <li>Priority partner support</li>
-              </ul>
+            <div>
+              <div className="n">200+</div>
+              <div className="l">Companies hiring with Nova</div>
             </div>
-            <div className="tier">
-              <div className="tname">Gold</div>
-              <div className="price">
-                25%<small> /mo</small>
-              </div>
-              <ul>
-                <li>15+ active accounts</li>
-                <li>€150 per qualified lead</li>
-                <li>Co-marketing &amp; events</li>
-                <li>Nova 111 partner spotlight</li>
-              </ul>
+            <div>
+              <div className="n">2.5x</div>
+              <div className="l">More replies</div>
+            </div>
+            <div>
+              <div className="n">+20h</div>
+              <div className="l">Saved per vacancy</div>
+            </div>
+          </div>
+          <div className="logos">
+            <span>BCG</span>
+            <span>Fever</span>
+            <span>LG</span>
+            <span>L&apos;Oréal</span>
+            <span>Leroy Merlin</span>
+            <span>Indra</span>
+            <span>El Corte Inglés</span>
+            <span>Scalapay</span>
+          </div>
+          <div className="quotes">
+            <div className="quote">
+              <p>&quot;It&apos;s 10x or 100x better than LinkedIn Recruiter in both speed and quality.&quot;</p>
+              <div className="qby">Jaime Medina · Co-founder, TSCFO</div>
+            </div>
+            <div className="quote">
+              <p>
+                &quot;We saved over 20 hours of work compared to LinkedIn Recruiter Lite and got better
+                candidates.&quot;
+              </p>
+              <div className="qby">Ignacio Zaera · Co-founder, Simpling</div>
+            </div>
+            <div className="quote">
+              <p>&quot;Every step is clear, nothing slips, and we&apos;ve cut our time-to-hire in half.&quot;</p>
+              <div className="qby">Alessandra Cestaro · Founder &amp; CEO, Holifya</div>
             </div>
           </div>
         </div>
@@ -167,6 +218,13 @@ export default function LandingPage() {
           <div className="kicker">Questions</div>
           <h2>Good to know</h2>
           <div className="faq">
+            <details className="q">
+              <summary>Is it free to join?</summary>
+              <p>
+                Yes. Joining Nova Recruiter Partners is completely free, with no cost and no
+                commitment. You only ever earn.
+              </p>
+            </details>
             <details className="q">
               <summary>Who can join the program?</summary>
               <p>
@@ -178,22 +236,23 @@ export default function LandingPage() {
             <details className="q">
               <summary>How and when do I get paid?</summary>
               <p>
-                Payouts run monthly. Lead bounties are paid once a referral is qualified. Recurring
-                commission is paid for every month your referred account stays subscribed.
+                Payouts run monthly. You earn a one-time commission for each referred client that
+                converts: 70% of the first month on Starter and Growth, and 20% of the annual
+                contract on Enterprise.
+              </p>
+            </details>
+            <details className="q">
+              <summary>What&apos;s the deal for the clients I refer?</summary>
+              <p>
+                Every client you refer gets 30% off their first 3 months on Starter or Growth. It&apos;s
+                a real incentive that makes your referral easy to say yes to.
               </p>
             </details>
             <details className="q">
               <summary>How is a referral tracked?</summary>
               <p>
-                You get a unique link. Anyone who signs up through it is attributed to you for 12
-                months, and you can also log leads manually from your dashboard.
-              </p>
-            </details>
-            <details className="q">
-              <summary>What counts as a qualified lead?</summary>
-              <p>
-                A referred recruiter or hiring team that books and attends a Nova Recruiter demo and
-                matches our customer profile.
+                You get a unique link. Anyone who signs up through it is attributed to you, and you
+                can also log referrals manually from your dashboard.
               </p>
             </details>
           </div>
@@ -201,7 +260,7 @@ export default function LandingPage() {
 
         <div className="cta-band">
           <h2>You know who&apos;s hiring. Let&apos;s reward you for it.</h2>
-          <p>Applications are reviewed within 2 to 6 days. Top talent moves fast, so should you.</p>
+          <p>Free to join, no cost, no commitment. We review fast and get back to you quickly.</p>
           <Link className="btn" href="/apply">
             Apply to be a partner →
           </Link>

@@ -8,9 +8,9 @@ export default function Topbar({ landing = false }: { landing?: boolean }) {
       </Link>
       {landing && (
         <nav className="nav-links">
+          <a href="#about">Why Nova</a>
           <a href="#how">How it works</a>
           <a href="#earn">Earnings</a>
-          <a href="#tiers">Tiers</a>
           <a href="#faq">FAQ</a>
         </nav>
       )}

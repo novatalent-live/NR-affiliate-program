@@ -1,0 +1,22 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local tooling / agent config
+.claude/
+
+# Node (in case the project grows)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Env / secrets
+.env
+.env.local
+*.local
+
+# Build output
+dist/
+build/

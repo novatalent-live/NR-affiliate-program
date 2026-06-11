@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nova Recruiter Partners · Affiliate Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0EB0A4;--teal-bright:#15D6C6;--teal-deep:#0a857c;
+  --ink:#05080A;--ink-2:#0A1014;--panel:#0E171C;--panel-2:#111F26;
+  --line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --txt:#EAF2F1;--muted:#8FA6A6;--muted-2:#5E7373;
+  --gold:#E8C56B;--amber:#F0A338;--red:#F2645A;--green:#3FD08A;
+  --radius:16px;--shadow:0 18px 50px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--ink);color:var(--txt);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
+.hidden{display:none !important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#1d2d33;border-radius:8px}
+::selection{background:var(--teal);color:#02110f}
+
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:14px 26px;background:rgba(5,8,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:radial-gradient(120% 120% at 30% 20%, var(--teal-bright), var(--teal-deep));display:grid;place-items:center;color:#02110f;font-weight:900;font-size:17px;box-shadow:0 0 22px rgba(14,176,164,.5)}
+.brand .sub{color:var(--muted);font-weight:500;font-size:12px;border-left:1px solid var(--line-2);padding-left:11px;margin-left:3px}
+.nav-links{display:flex;gap:6px;margin-left:14px}
+.nav-links a{padding:8px 12px;border-radius:9px;color:var(--muted);font-size:14px;font-weight:500;cursor:pointer}
+.nav-links a:hover{color:var(--txt);background:var(--panel)}
+.topbar .spacer{flex:1}
+.role-switch{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px;gap:3px}
+.role-switch button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.role-switch button.on{background:var(--teal);color:#02110f}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:11px 20px;border-radius:11px;font-weight:600;font-size:14px;background:var(--teal);color:#02110f;transition:.15s transform,.15s filter;border:1px solid transparent}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal-bright)}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn.danger{background:transparent;border:1px solid rgba(242,100,90,.4);color:var(--red)}
+.btn.danger:hover{background:rgba(242,100,90,.12)}
+.btn.block{width:100%}
+
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+
+.hero{position:relative;overflow:hidden;padding:96px 0 70px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(60% 50% at 50% 0%, rgba(14,176,164,.20), transparent 70%),radial-gradient(40% 40% at 85% 30%, rgba(21,214,198,.10), transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(14,176,164,.10);border:1px solid rgba(14,176,164,.35);color:var(--teal-bright);font-size:13px;font-weight:600;margin-bottom:26px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 10px var(--teal-bright)}
+h1.title{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.035em;line-height:1.02}
+.grad{background:linear-gradient(100deg,var(--teal-bright),var(--teal) 55%,#7af0e3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:620px;margin:24px auto 0;color:var(--muted);font-size:19px}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:46px;justify-content:center;margin-top:62px;flex-wrap:wrap}
+.hero-stats .n{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.hero-stats .l{color:var(--muted-2);font-size:13px;margin-top:2px;text-transform:uppercase;letter-spacing:.08em}
+
+.section{padding:70px 0}
+.section h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.03em;text-align:center}
+.section .kicker{text-align:center;color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+.section .desc{text-align:center;color:var(--muted);max-width:560px;margin:14px auto 0}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;position:relative}
+.step .num{width:38px;height:38px;border-radius:11px;background:rgba(14,176,164,.12);color:var(--teal-bright);display:grid;place-items:center;font-weight:800;margin-bottom:16px;border:1px solid rgba(14,176,164,.3)}
+.step h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.step p{color:var(--muted);font-size:14px}
+
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden}
+.tier.feature{border-color:rgba(14,176,164,.5);background:linear-gradient(180deg,rgba(14,176,164,.10),var(--panel) 60%)}
+.tier .badge{position:absolute;top:20px;right:20px;font-size:11px;font-weight:700;color:var(--teal-bright);text-transform:uppercase;letter-spacing:.1em}
+.tier .tname{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.tier .price{font-size:42px;font-weight:900;letter-spacing:-.03em;margin:10px 0 4px}
+.tier .price small{font-size:15px;font-weight:600;color:var(--muted)}
+.tier ul{list-style:none;margin-top:18px;display:grid;gap:11px}
+.tier li{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:14px}
+.tier li::before{content:"✓";color:var(--teal);font-weight:800}
+
+.incentive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.icard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.icard .ic{font-size:26px;margin-bottom:14px}
+.icard h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.icard p{color:var(--muted);font-size:14px}
+
+.faq{max-width:760px;margin:46px auto 0;display:grid;gap:12px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 22px}
+.q summary{font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";color:var(--teal);font-weight:800;font-size:20px}
+.q[open] summary::after{content:"–"}
+.q p{color:var(--muted);margin-top:12px;font-size:14px}
+
+.cta-band{margin:30px 26px 0;background:linear-gradient(110deg,rgba(14,176,164,.16),rgba(21,214,198,.06));border:1px solid rgba(14,176,164,.3);border-radius:24px;padding:56px;text-align:center}
+.cta-band h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-.03em}
+.cta-band p{color:var(--muted);margin:12px auto 26px;max-width:480px}
+
+.foot{padding:50px 26px;border-top:1px solid var(--line);margin-top:40px;color:var(--muted-2);font-size:13px;text-align:center}
+
+.auth-wrap{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:40px 20px;position:relative}
+.auth-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 50% at 50% 30%,rgba(14,176,164,.12),transparent 70%)}
+.auth-card{position:relative;width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:var(--shadow)}
+.auth-card h2{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.auth-card .sub{color:var(--muted);font-size:14px;margin:6px 0 24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:11px;background:var(--ink-2);border:1px solid var(--line);color:var(--txt);font-size:14px;transition:.15s border}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal)}
+.field textarea{resize:vertical;min-height:90px}
+.req{color:var(--teal)}
+.demo-accts{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted-2)}
+.demo-accts b{color:var(--muted)}
+.demo-accts button{color:var(--teal-bright);font-weight:600;text-decoration:underline}
+
+.app{display:none;min-height:calc(100vh - 64px)}
+.app.active{display:grid;grid-template-columns:248px 1fr}
+.side{border-right:1px solid var(--line);padding:22px 16px;background:var(--ink-2);min-height:100%}
+.side .who{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;background:var(--panel);margin-bottom:18px}
+.avatar{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));display:grid;place-items:center;font-weight:800;color:#02110f}
+.who .nm{font-weight:700;font-size:14px}
+.who .rl{color:var(--muted);font-size:12px}
+.menu{display:grid;gap:3px}
+.menu button{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:11px;color:var(--muted);font-size:14px;font-weight:500;width:100%;text-align:left}
+.menu button .mi{width:18px;text-align:center}
+.menu button:hover{background:var(--panel);color:var(--txt)}
+.menu button.on{background:rgba(14,176,164,.12);color:var(--teal-bright);font-weight:600}
+.main{padding:30px 34px;overflow:auto}
+.page{display:none}
+.page.active{display:block;animation:fade .3s ease}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:14px}
+.ph h1{font-size:26px;font-weight:800;letter-spacing:-.025em}
+.ph p{color:var(--muted);font-size:14px;margin-top:4px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.kpi .kl{color:var(--muted);font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px}
+.kpi .kv{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:9px}
+.kpi .kd{font-size:12px;margin-top:5px;font-weight:600}
+.kd.up{color:var(--green)}.kd.down{color:var(--red)}.kd.flat{color:var(--muted-2)}
+
+.grid-2{display:grid;grid-template-columns:1.5fr 1fr;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.card .csub{color:var(--muted);font-size:13px;margin-bottom:18px}
+.card .chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card .chead h3{margin:0}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted-2);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:0 12px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.green{background:rgba(63,208,138,.14);color:var(--green)}
+.tag.teal{background:rgba(14,176,164,.14);color:var(--teal-bright)}
+.tag.amber{background:rgba(240,163,56,.16);color:var(--amber)}
+.tag.red{background:rgba(242,100,90,.14);color:var(--red)}
+.tag.grey{background:rgba(255,255,255,.06);color:var(--muted)}
+.tag.gold{background:rgba(232,197,107,.16);color:var(--gold)}
+
+.cellname{display:flex;align-items:center;gap:11px}
+.av-sm{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#02110f;flex-shrink:0}
+
+.lb{display:grid;gap:10px}
+.lb-row{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:13px;background:var(--ink-2);border:1px solid var(--line)}
+.lb-row.me{border-color:var(--teal);background:rgba(14,176,164,.08)}
+.lb-rank{width:30px;text-align:center;font-weight:800;font-size:16px;color:var(--muted)}
+.lb-rank.top{color:var(--gold)}
+.lb-name{flex:1;font-weight:600;font-size:14px}
+.lb-sub{color:var(--muted-2);font-size:12px;font-weight:500}
+.lb-val{font-weight:800;font-size:15px}
+
+.tierbar{height:10px;border-radius:999px;background:var(--ink-2);overflow:hidden;border:1px solid var(--line)}
+.tierbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-bright));border-radius:999px}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.badge-chip{display:flex;flex-direction:column;align-items:center;gap:7px;width:84px;text-align:center}
+.badge-ic{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:var(--ink-2);border:1px solid var(--line)}
+.badge-chip.earned .badge-ic{background:radial-gradient(120% 120% at 30% 20%,rgba(232,197,107,.35),rgba(232,197,107,.08));border-color:rgba(232,197,107,.5)}
+.badge-chip.locked{opacity:.4;filter:grayscale(1)}
+.badge-chip .bn{font-size:11px;color:var(--muted);font-weight:600;line-height:1.25}
+
+.linkbox{display:flex;gap:10px;align-items:center;background:var(--ink-2);border:1px dashed var(--line-2);border-radius:12px;padding:12px 14px}
+.linkbox code{flex:1;color:var(--teal-bright);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.alert{display:flex;gap:14px;padding:16px;border-radius:13px;background:var(--ink-2);border:1px solid var(--line);margin-bottom:12px;align-items:flex-start}
+.alert .ab{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.alert.high .ab{background:rgba(242,100,90,.14)}
+.alert.med .ab{background:rgba(240,163,56,.16)}
+.alert .at{flex:1}
+.alert .at .an{font-weight:700;font-size:14px;display:flex;gap:9px;align-items:center}
+.alert .at .ar{color:var(--muted);font-size:13px;margin-top:3px}
+.alert .at .aa{color:var(--teal-bright);font-size:13px;font-weight:600;margin-top:8px}
+
+.center-card{max-width:640px;margin:30px auto}
+.note{background:rgba(14,176,164,.08);border:1px solid rgba(14,176,164,.3);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--teal-bright);display:flex;gap:10px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--teal);color:#02110f;padding:14px 22px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:var(--shadow);z-index:200;transition:.3s transform;display:flex;gap:9px;align-items:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+.split-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){
+  .steps,.tiers,.incentive-grid,.kpis,.grid-2,.split-2{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .app.active{display:block}
+  .side{border-right:none;border-bottom:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><div class="logo">N</div>Nova Recruiter <span class="sub">Partners</span></div>
+  <nav class="nav-links" id="landingNav">
+    <a onclick="scrollTo2('how')">How it works</a>
+    <a onclick="scrollTo2('earn')">Earnings</a>
+    <a onclick="scrollTo2('tiers')">Tiers</a>
+    <a onclick="scrollTo2('faq')">FAQ</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="role-switch hidden" id="roleSwitch">
+    <button id="rsAff" class="on" onclick="setRole('affiliate')">Affiliate view</button>
+    <button id="rsAdmin" onclick="setRole('admin')">Admin view</button>
+  </div>
+  <button class="btn ghost sm" id="navAuthBtn" onclick="goAuth()">Partner login</button>
+  <button class="btn sm hidden" id="navLogoutBtn" onclick="logout()">Log out</button>
+</header>
+
+<!-- LANDING -->
+<section class="screen active" id="screen-landing">
+  <div class="hero">
+    <div class="pill"><span class="dot"></span> Recruiter affiliate program · Now in early access</div>
+    <h1 class="title">Turn the recruiters you know<br>into <span class="grad">recurring revenue.</span></h1>
+    <p class="lead">Nova Recruiter Partners pays you for every recruiter or hiring team you bring to the world's most advanced agentic sourcing platform. You already know the right people. Now get paid when they join.</p>
+    <div class="hero-cta">
+      <button class="btn" onclick="goAuth('apply')">Apply to the program →</button>
+      <button class="btn ghost" onclick="scrollTo2('how')">See how it works</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="n">20%</div><div class="l">Recurring commission</div></div>
+      <div><div class="n">€75</div><div class="l">Per qualified lead</div></div>
+      <div><div class="n">12 mo</div><div class="l">Cookie + attribution</div></div>
+      <div><div class="n">800M+</div><div class="l">Profiles they unlock</div></div>
+    </div>
+  </div>
+
+  <div class="section wrap" id="how">
+    <div class="kicker">How it works</div>
+    <h2>Four steps to your first payout</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Apply</h3><p>Tell us who you are and the network you reach. We review every application to keep the program merit-based.</p></div>
+      <div class="step"><div class="num">2</div><h3>Sign &amp; activate</h3><p>Get approved, fill in your details, and your partner agreement is generated and filed automatically.</p></div>
+      <div class="step"><div class="num">3</div><h3>Refer</h3><p>Share your unique link with recruiters, agencies, and hiring teams. We track every signup back to you.</p></div>
+      <div class="step"><div class="num">4</div><h3>Earn</h3><p>Get paid for qualified leads and a recurring share of every account that converts. Track it all in real time.</p></div>
+    </div>
+  </div>
+
+  <div class="section wrap" id="earn">
+    <div class="kicker">The incentives</div>
+    <h2>Get paid at every stage</h2>
+    <p class="desc">No vanity points. Real money on real outcomes, paid monthly.</p>
+    <div class="incentive-grid">
+      <div class="icard"><div class="ic">🎯</div><h3>€75 per qualified lead</h3><p>Every referred recruiter who books a Nova Recruiter demo and fits our profile earns you a flat bounty, whether or not they buy.</p></div>
+      <div class="icard"><div class="ic">💸</div><h3>20% recurring revenue</h3><p>When your lead becomes a paying customer, you earn 20% of their subscription, every month they stay. Real recurring income.</p></div>
+      <div class="icard"><div class="ic">🚀</div><h3>Tier bonuses</h3><p>Hit referral milestones to unlock higher commission rates, quarterly bonuses, and Nova 111 partner recognition.</p></div>
+    </div>
+  </div>
+
+  <div class="section wrap" id="tiers">
+    <div class="kicker">Partner tiers</div>
+    <h2>The more you refer, the more you earn</h2>
+    <div class="tiers">
+      <div class="tier"><div class="tname">Bronze</div><div class="price">15%<small> /mo</small></div><ul><li>1 to 4 active accounts</li><li>€75 per qualified lead</li><li>Real-time dashboard</li><li>Monthly payouts</li></ul></div>
+      <div class="tier feature"><div class="badge">Most partners</div><div class="tname">Silver</div><div class="price">20%<small> /mo</small></div><ul><li>5 to 14 active accounts</li><li>€100 per qualified lead</li><li>Quarterly performance bonus</li><li>Priority partner support</li></ul></div>
+      <div class="tier"><div class="tname">Gold</div><div class="price">25%<small> /mo</small></div><ul><li>15+ active accounts</li><li>€150 per qualified lead</li><li>Co-marketing &amp; events</li><li>Nova 111 partner spotlight</li></ul></div>
+    </div>
+  </div>
+
+  <div class="section wrap" id="faq">
+    <div class="kicker">Questions</div>
+    <h2>Good to know</h2>
+    <div class="faq">
+      <details class="q"><summary>Who can join the program?</summary><p>Recruiters, agency owners, talent consultants, and well-connected operators in the hiring space. We review applications to keep quality high, the same merit-based bar Nova is built on.</p></details>
+      <details class="q"><summary>How and when do I get paid?</summary><p>Payouts run monthly. Lead bounties are paid once a referral is qualified. Recurring commission is paid for every month your referred account stays subscribed.</p></details>
+      <details class="q"><summary>How is a referral tracked?</summary><p>You get a unique link. Anyone who signs up through it is attributed to you for 12 months, and you can also log leads manually from your dashboard.</p></details>
+      <details class="q"><summary>What counts as a qualified lead?</summary><p>A referred recruiter or hiring team that books and attends a Nova Recruiter demo and matches our customer profile.</p></details>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <h2>You know who's hiring. Let's reward you for it.</h2>
+    <p>Applications are reviewed within 2 to 6 days. Top talent moves fast, so should you.</p>
+    <button class="btn" onclick="goAuth('apply')">Apply to be a partner →</button>
+  </div>
+
+  <div class="foot">Nova Recruiter Partners · A merit-based affiliate program by Nova · Demo build for internal hackathon · © 2026 NGlobal Holding AB</div>
+</section>
+
+<!-- AUTH -->
+<section class="screen" id="screen-auth">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <button class="btn ghost sm" style="margin-bottom:18px" onclick="goHome()">← Back to home</button>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="sub" id="authSub">Log in to your partner dashboard.</p>
+      <div class="field"><label>Email</label><input id="authEmail" type="email" placeholder="you@agency.com"></div>
+      <div class="field"><label>Password</label><input id="authPass" type="password" placeholder="••••••••" value="demo"></div>
+      <button class="btn block" onclick="doLogin()" id="authBtn">Log in</button>
+      <div class="demo-accts">
+        <b>Demo accounts (click to fill):</b><br>
+        <button onclick="fillDemo('affiliate')">Affiliate · Marco (active partner)</button> ·
+        <button onclick="fillDemo('newaff')">Affiliate · fresh applicant</button> ·
+        <button onclick="fillDemo('admin')">Admin · program manager</button>
+        <br><br>New here? <button onclick="goAuth('apply')">Apply to the program</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="screen" id="screen-apply">
+  <div class="auth-wrap">
+    <div class="auth-card" style="max-width:560px">
+      <button class="btn ghost sm" style="margin-bottom:18px" onclick="goHome()">← Back to home</button>
+      <h2>Apply to Nova Recruiter Partners</h2>
+      <p class="sub">A few details so our team can review you. Takes 3 minutes. Fields marked <span class="req">*</span> are required.</p>
+      <div class="split-2">
+        <div class="field"><label>Full name</label><input id="apName" placeholder="Jane Doe"></div>
+        <div class="field"><label>Email</label><input id="apEmail" type="email" placeholder="jane@agency.com"></div>
+      </div>
+      <div class="split-2">
+        <div class="field"><label>Company / agency</label><input id="apCompany" placeholder="Acme Talent"></div>
+        <div class="field"><label>Role</label>
+          <select id="apRole"><option>Agency owner / founder</option><option>In-house recruiter</option><option>Freelance headhunter</option><option>Talent consultant</option><option>Other</option></select>
+        </div>
+      </div>
+      <div class="split-2">
+        <div class="field"><label>LinkedIn URL <span class="req">*</span></label><input id="apLinkedin" placeholder="linkedin.com/in/…"></div>
+        <div class="field"><label>Recruiters in your network</label>
+          <select id="apReach"><option>Less than 10</option><option>Between 10 and 50</option><option>Between 50 and 100</option><option>More than 250</option></select>
+        </div>
+      </div>
+      <div class="field"><label>How will you promote Nova Recruiter?</label><textarea id="apPitch" placeholder="Newsletter, LinkedIn audience, agency client base, community…"></textarea></div>
+      <div class="field"><label>Your background and why you're the right partner <span class="req">*</span></label><textarea id="apBackground" placeholder="A short summary of your experience in recruiting and why you'd be a strong Nova Recruiter partner…"></textarea></div>
+      <div id="apError" class="tag red hidden" style="margin-bottom:14px">Please complete the required fields marked with *</div>
+      <button class="btn block" onclick="submitApplication()">Submit application →</button>
+      <div class="demo-accts">Already applied? <button onclick="goAuth()">Log in</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- AFFILIATE APP -->
+<div class="app" id="app-affiliate">
+  <aside class="side">
+    <div class="who"><div class="avatar">M</div><div><div class="nm">Marco Bianchi</div><div class="rl">Silver Partner</div></div></div>
+    <nav class="menu" id="affMenu">
+      <button class="on" data-pg="aff-overview"><span class="mi">◇</span> Overview</button>
+      <button data-pg="aff-referrals"><span class="mi">↗</span> My referrals</button>
+      <button data-pg="aff-earnings"><span class="mi">€</span> Earnings</button>
+      <button data-pg="aff-leaderboard"><span class="mi">★</span> Leaderboard</button>
+      <button data-pg="aff-contract"><span class="mi">▤</span> Agreement</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <section class="page active" id="page-aff-overview">
+      <div class="ph"><div><h1>Welcome back, Marco 👋</h1><p>Here's how your partnership is performing.</p></div><span class="tag gold">★ Silver Partner · 20% commission</span></div>
+      <div class="kpis" id="affKpis"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="chead"><div><h3>Your referral link</h3></div></div>
+          <div class="linkbox"><code id="affLink">https://novarecruiter.com/r/marco-b</code><button class="btn sm" onclick="copyLink()">Copy</button></div>
+          <p class="csub" style="margin-top:14px;margin-bottom:0">Share this with recruiters and hiring teams. Every signup is attributed to you for 12 months.</p>
+        </div>
+        <div class="card">
+          <h3>Tier progress</h3>
+          <p class="csub">3 more active accounts to reach <b style="color:var(--gold)">Gold (25%)</b></p>
+          <div class="tierbar"><i style="width:80%"></i></div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:var(--muted)"><span>Silver · 12 accounts</span><span>Gold · 15</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="chead"><h3>Recent activity</h3><button class="btn ghost sm" onclick="affGo('aff-referrals')">View all</button></div>
+        <table><thead><tr><th>Referred account</th><th>Stage</th><th>Value</th><th>Updated</th></tr></thead><tbody id="affRecent"></tbody></table>
+      </div>
+    </section>
+
+    <section class="page" id="page-aff-referrals">
+      <div class="ph"><div><h1>My referrals</h1><p>Every recruiter and team you've sent our way.</p></div><button class="btn sm" onclick="openLogReferral()">+ Log a referral</button></div>
+      <div class="kpis" id="affRefKpis"></div>
+      <div class="card"><table><thead><tr><th>Referred account</th><th>Contact</th><th>Stage</th><th>Monthly value</th><th>Your cut</th><th>Referred</th></tr></thead><tbody id="affRefTable"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-aff-earnings">
+      <div class="ph"><div><h1>Earnings</h1><p>What you've earned and what's on the way.</p></div></div>
+      <div class="kpis" id="affEarnKpis"></div>
+      <div class="grid-2">
+        <div class="card"><h3>Monthly earnings</h3><p class="csub">Recurring commission + lead bounties</p><div id="earnChart"></div></div>
+        <div class="card"><h3>Next payout</h3><p class="csub">Paid on the 1st of each month</p>
+          <div style="font-size:40px;font-weight:900;letter-spacing:-.03em;margin:10px 0">€2,240</div>
+          <div class="tag green">On track · July 1</div>
+          <table style="margin-top:18px"><tbody>
+            <tr><td>Recurring commission (12 accounts)</td><td style="text-align:right;font-weight:700">€1,790</td></tr>
+            <tr><td>Lead bounties (6 × €100)</td><td style="text-align:right;font-weight:700">€600</td></tr>
+            <tr><td style="color:var(--muted)">Adjustments</td><td style="text-align:right;color:var(--muted)">−€150</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-aff-leaderboard">
+      <div class="ph"><div><h1>Leaderboard</h1><p>This quarter's top partners. Climb the ranks, unlock rewards.</p></div><span class="tag teal">Q2 2026</span></div>
+      <div class="grid-2">
+        <div class="card"><div class="chead"><h3>Top partners by revenue generated</h3></div><div class="lb" id="affLb"></div></div>
+        <div class="card"><h3>Your badges</h3><p class="csub">Earn badges as you grow your partnership</p><div class="badges" id="affBadges"></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-aff-contract">
+      <div class="ph"><div><h1>Partner agreement</h1><p>Your signed agreement, filed automatically to Nova's drive.</p></div></div>
+      <div class="card center-card">
+        <div class="note">✓ Signed on March 14, 2026 · Auto-filed to Drive as <b style="margin:0 4px">Nova_Partner_Agreement_MarcoBianchi.docx</b></div>
+        <table style="margin-top:18px"><tbody>
+          <tr><td style="color:var(--muted)">Partner</td><td style="text-align:right;font-weight:600">Marco Bianchi</td></tr>
+          <tr><td style="color:var(--muted)">Company</td><td style="text-align:right;font-weight:600">Bianchi Talent Partners</td></tr>
+          <tr><td style="color:var(--muted)">Tier</td><td style="text-align:right;font-weight:600">Silver · 20% recurring</td></tr>
+          <tr><td style="color:var(--muted)">Payout method</td><td style="text-align:right;font-weight:600">SEPA · IT•••••4471</td></tr>
+          <tr><td style="color:var(--muted)">Status</td><td style="text-align:right"><span class="tag green">Active</span></td></tr>
+        </tbody></table>
+        <button class="btn ghost block" style="margin-top:18px" onclick="toast('Opening agreement PDF…')">Download agreement</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ADMIN APP -->
+<div class="app" id="app-admin">
+  <aside class="side">
+    <div class="who"><div class="avatar" style="background:linear-gradient(135deg,#E8C56B,#b8923a)">F</div><div><div class="nm">Franco F.</div><div class="rl">Program Manager</div></div></div>
+    <nav class="menu" id="admMenu">
+      <button class="on" data-pg="adm-overview"><span class="mi">◇</span> Overview</button>
+      <button data-pg="adm-applications"><span class="mi">⊕</span> Applications <span id="appBadge" class="tag amber" style="margin-left:auto;padding:1px 8px"></span></button>
+      <button data-pg="adm-affiliates"><span class="mi">⊞</span> Affiliate CRM</button>
+      <button data-pg="adm-churn"><span class="mi">⚠</span> Churn radar <span id="churnBadge" class="tag red" style="margin-left:auto;padding:1px 8px"></span></button>
+      <button data-pg="adm-leaderboard"><span class="mi">★</span> Leaderboard</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <section class="page active" id="page-adm-overview">
+      <div class="ph"><div><h1>Program overview</h1><p>The health of Nova Recruiter Partners at a glance.</p></div><span class="tag teal">Live · June 2026</span></div>
+      <div class="kpis" id="admKpis"></div>
+      <div class="grid-2">
+        <div class="card"><div class="chead"><h3>Revenue generated by partners</h3></div><div id="admChart"></div></div>
+        <div class="card"><div class="chead"><h3>Needs attention</h3><button class="btn ghost sm" onclick="admGo('adm-churn')">Churn radar</button></div><div id="admAlertsMini"></div></div>
+      </div>
+      <div class="card" style="margin-top:20px"><div class="chead"><h3>Pending applications</h3><button class="btn ghost sm" onclick="admGo('adm-applications')">Review all</button></div><table><thead><tr><th>Applicant</th><th>Company</th><th>Reach</th><th>Applied</th><th></th></tr></thead><tbody id="admPendingMini"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-adm-applications">
+      <div class="ph"><div><h1>Applications</h1><p>Review and decide. Approving an applicant triggers their agreement.</p></div></div>
+      <div class="card"><table><thead><tr><th>Applicant</th><th>Role</th><th>Network reach</th><th>Background &amp; plan</th><th>Applied</th><th>Decision</th></tr></thead><tbody id="admAppsTable"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-adm-affiliates">
+      <div class="ph"><div><h1>Affiliate CRM</h1><p>Every partner, their performance, and their engagement health.</p></div><span class="tag grey" id="affCount"></span></div>
+      <div class="kpis" id="crmKpis"></div>
+      <div class="card"><table><thead><tr><th>Partner</th><th>Tier</th><th>Active accounts</th><th>Revenue generated</th><th>Last active</th><th>Health</th></tr></thead><tbody id="admCrmTable"></tbody></table></div>
+    </section>
+
+    <section class="page" id="page-adm-churn">
+      <div class="ph"><div><h1>Churn radar</h1><p>Partners losing momentum, flagged early with a recommended action.</p></div></div>
+      <div class="kpis" id="churnKpis"></div>
+      <div class="card"><h3>Disengagement alerts</h3><p class="csub">Ranked by risk. Act before they go quiet for good.</p><div id="admAlerts"></div></div>
+    </section>
+
+    <section class="page" id="page-adm-leaderboard">
+      <div class="ph"><div><h1>Partner leaderboard</h1><p>The same ranking your partners compete on.</p></div><span class="tag teal">Q2 2026</span></div>
+      <div class="card"><div class="lb" id="admLb"></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- log referral modal -->
+<div id="screen-modal" style="position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.6);display:none;place-items:center">
+  <div class="auth-card" style="max-width:440px">
+    <h2>Log a referral</h2><p class="sub">Add a recruiter or team you've referred.</p>
+    <div class="field"><label>Account / company name</label><input id="lrName" placeholder="Northwind Recruiting"></div>
+    <div class="field"><label>Contact email</label><input id="lrEmail" placeholder="ops@northwind.com"></div>
+    <button class="btn block" onclick="addReferral()">Add referral</button>
+    <div class="demo-accts"><button onclick="closeModal()">Cancel</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const fmt = n => '€'+n.toLocaleString('en-US');
+const avColors = ['#0EB0A4','#E8C56B','#7C9CF0','#F0A338','#C58BF0','#3FD08A','#F2645A'];
+const initials = n => n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const avColor = n => avColors[(n.charCodeAt(0)+n.length)%avColors.length];
+
+let myReferrals = [
+  {name:'Northwind Recruiting', contact:'ops@northwind.com', stage:'Converted', mrr:299, since:'Apr 2'},
+  {name:'TalentoHR', contact:'maria@talentohr.es', stage:'Converted', mrr:499, since:'Apr 9'},
+  {name:'Apex Search Group', contact:'hello@apexsearch.io', stage:'Converted', mrr:299, since:'Apr 18'},
+  {name:'Berlin Tech Talent', contact:'jonas@btt.de', stage:'Converted', mrr:199, since:'May 3'},
+  {name:'Cumbre Talent', contact:'ana@cumbre.co', stage:'Qualified lead', mrr:0, since:'May 21'},
+  {name:'HireLoop', contact:'sam@hireloop.com', stage:'Demo booked', mrr:0, since:'Jun 4'},
+  {name:'Vela Partners', contact:'lucia@vela.vc', stage:'Converted', mrr:499, since:'May 12'},
+  {name:'GrowthRecruit', contact:'tom@growthrecruit.io', stage:'Churned', mrr:0, since:'Feb 28'},
+];
+
+let affiliates = [
+  {name:'Sofia Alvarez', company:'Alvarez Talent', tier:'Gold', accounts:19, revenue:64200, lastActive:1, health:'Healthy'},
+  {name:'Marco Bianchi', company:'Bianchi Talent Partners', tier:'Silver', accounts:12, revenue:38900, lastActive:1, health:'Healthy', me:true},
+  {name:'James Okoro', company:'Okoro Search', tier:'Silver', accounts:9, revenue:27300, lastActive:2, health:'Healthy'},
+  {name:'Lena Fischer', company:'Fischer Recruiting', tier:'Silver', accounts:7, revenue:21100, lastActive:11, health:'Cooling'},
+  {name:'Diego Marchetti', company:'DM Headhunting', tier:'Bronze', accounts:4, revenue:11800, lastActive:3, health:'Healthy'},
+  {name:'Priya Nair', company:'Nair Talent Co', tier:'Bronze', accounts:3, revenue:9400, lastActive:24, health:'At risk'},
+  {name:'Tomas Novak', company:'Novak & Co', tier:'Bronze', accounts:2, revenue:6200, lastActive:38, health:'At risk'},
+  {name:'Hannah Berg', company:'Berg Recruiting', tier:'Bronze', accounts:1, revenue:2900, lastActive:6, health:'Cooling'},
+  {name:'Rui Costa', company:'Costa Talent', tier:'Bronze', accounts:0, revenue:0, lastActive:45, health:'At risk'},
+];
+
+let applications = [
+  {name:'Elena Rossi', email:'elena@rossitalent.it', company:'Rossi Talent', role:'Agency owner / founder', reach:'More than 250', linkedin:'linkedin.com/in/elenarossi', pitch:'LinkedIn audience of 18k recruiters + monthly newsletter.', bg:'12 years running a boutique tech-recruiting agency in Milan. Built an 18k-strong recruiter following on LinkedIn. I already recommend sourcing tools to my network and want a partner I trust.', applied:'2 days ago', status:'pending'},
+  {name:'David Kim', email:'david@kimsearch.com', company:'Kim Search', role:'Freelance headhunter', reach:'Between 50 and 100', linkedin:'linkedin.com/in/davidkim', pitch:'Direct outreach to my agency client base in fintech.', bg:'Freelance headhunter focused on fintech and payments. Close relationships with 60+ in-house recruiters who would benefit from faster sourcing.', applied:'3 days ago', status:'pending'},
+  {name:'Amara Diallo', email:'amara@diallotalent.com', company:'Diallo Talent', role:'Talent consultant', reach:'More than 250', linkedin:'linkedin.com/in/amaradiallo', pitch:'Run a 4k-member recruiter community + speak at TA events.', bg:'Talent consultant and community builder. I host a 4k-member recruiter community and speak at TA events across Europe, ideal channels to introduce Nova Recruiter.', applied:'5 days ago', status:'pending'},
+];
+
+const churnAlerts = [
+  {name:'Tomas Novak', risk:'high', reason:'No referral in 38 days and 1 of 2 accounts churned. Revenue velocity down 70%.', action:'Send re-engagement email + offer a €200 reactivation bonus'},
+  {name:'Rui Costa', risk:'high', reason:'Signed 45 days ago, never generated a first referral. Activation stalled.', action:'Book onboarding call to walk through the referral link'},
+  {name:'Priya Nair', risk:'high', reason:'24 days quiet after a strong start. 1 account showing payment risk.', action:'Personal check-in from program manager'},
+  {name:'Lena Fischer', risk:'med', reason:'Referral pace slowing: 11 days since last activity, down from weekly.', action:'Share new co-marketing assets to spark activity'},
+  {name:'Hannah Berg', risk:'med', reason:'Only 1 active account 6 weeks post-signup. At risk of never reaching Silver.', action:'Send tier-progress nudge with Bronze to Silver incentive'},
+];
+
+const monthly = [ {m:'Jan',v:8200},{m:'Feb',v:11400},{m:'Mar',v:15900},{m:'Apr',v:22100},{m:'May',v:31800},{m:'Jun',v:38900} ];
+const myMonthly = [ {m:'Jan',v:640},{m:'Feb',v:980},{m:'Mar',v:1420},{m:'Apr',v:1780},{m:'May',v:2090},{m:'Jun',v:2240} ];
+const badges = [
+  {ic:'🚀',n:'First Referral',earned:true},{ic:'⭐',n:'Silver Tier',earned:true},
+  {ic:'🔥',n:'5 Conversions',earned:true},{ic:'💎',n:'€25k Generated',earned:true},
+  {ic:'👑',n:'Gold Tier',earned:false},{ic:'🏆',n:'Top 3 Quarter',earned:false},
+];
+
+let currentRole='affiliate';
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.app').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function scrollTo2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function goHome(){ show('screen-landing'); window.scrollTo(0,0); }
+function goAuth(mode){
+  if(mode==='apply'){ show('screen-apply'); window.scrollTo(0,0); return; }
+  document.getElementById('authTitle').textContent='Welcome back';
+  document.getElementById('authSub').textContent='Log in to your partner dashboard.';
+  show('screen-auth'); window.scrollTo(0,0);
+}
+function fillDemo(t){
+  const e=document.getElementById('authEmail');
+  if(t==='affiliate') e.value='marco@bianchitalent.com';
+  else if(t==='newaff') e.value='new@applicant.com';
+  else e.value='franco.fiorioli@novatalent.com';
+  e.dataset.kind=t;
+}
+function doLogin(){
+  const kind=document.getElementById('authEmail').dataset.kind||'affiliate';
+  if(kind==='admin') enterApp('admin');
+  else if(kind==='newaff') goAuth('apply');
+  else enterApp('affiliate');
+}
+function enterApp(role){
+  currentRole=role;
+  document.querySelector('.nav-links').classList.add('hidden');
+  document.getElementById('navAuthBtn').classList.add('hidden');
+  document.getElementById('navLogoutBtn').classList.remove('hidden');
+  document.getElementById('roleSwitch').classList.remove('hidden');
+  setRole(role); renderAll();
+}
+function setRole(role){
+  currentRole=role;
+  document.getElementById('rsAff').classList.toggle('on',role==='affiliate');
+  document.getElementById('rsAdmin').classList.toggle('on',role==='admin');
+  show(role==='affiliate'?'app-affiliate':'app-admin');
+  window.scrollTo(0,0);
+}
+function logout(){
+  document.querySelector('.nav-links').classList.remove('hidden');
+  document.getElementById('navAuthBtn').classList.remove('hidden');
+  document.getElementById('navLogoutBtn').classList.add('hidden');
+  document.getElementById('roleSwitch').classList.add('hidden');
+  show('screen-landing'); window.scrollTo(0,0);
+}
+function wireMenu(menuId,prefix){
+  document.querySelectorAll('#'+menuId+' button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll('#'+menuId+' button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const app=document.getElementById(prefix);
+      app.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      app.querySelector('#page-'+b.dataset.pg).classList.add('active');
+    };
+  });
+}
+function affGo(pg){ const m=[...document.querySelectorAll('#affMenu button')].find(b=>b.dataset.pg===pg); if(m) m.click(); }
+function admGo(pg){ const m=[...document.querySelectorAll('#admMenu button')].find(b=>b.dataset.pg===pg); if(m) m.click(); }
+
+function submitApplication(){
+  const name=document.getElementById('apName').value.trim()||'New Applicant';
+  const linkedin=document.getElementById('apLinkedin').value.trim();
+  const background=document.getElementById('apBackground').value.trim();
+  const err=document.getElementById('apError');
+  if(!linkedin || !background){
+    err.classList.remove('hidden');
+    document.getElementById('apLinkedin').style.borderColor = linkedin ? '' : 'var(--red)';
+    document.getElementById('apBackground').style.borderColor = background ? '' : 'var(--red)';
+    return;
+  }
+  err.classList.add('hidden');
+  const app={
+    name, email:document.getElementById('apEmail').value.trim()||'new@applicant.com',
+    company:document.getElementById('apCompany').value.trim()||'–',
+    role:document.getElementById('apRole').value,
+    reach:document.getElementById('apReach').value,
+    linkedin, pitch:document.getElementById('apPitch').value.trim()||'–',
+    bg:background, applied:'just now', status:'pending'
+  };
+  applications.unshift(app);
+  renderAll();
+  document.getElementById('authTitle').textContent='Application received ✓';
+  document.getElementById('authSub').innerHTML='Thanks, '+name.split(' ')[0]+'. Our team reviews every application within 2 to 6 days. We\'ll email you at <b>'+app.email+'</b>.<br><br>Want to see the partner experience? Log in with a demo account below.';
+  document.getElementById('authEmail').value='marco@bianchitalent.com';
+  document.getElementById('authEmail').dataset.kind='affiliate';
+  show('screen-auth'); window.scrollTo(0,0);
+  toast('Application submitted. It\'s now in the admin queue');
+}
+
+function kpi(label,val,delta,dir){
+  return `<div class="kpi"><div class="kl">${label}</div><div class="kv">${val}</div>${delta?`<div class="kd ${dir}">${delta}</div>`:''}</div>`;
+}
+function stageTag(s){
+  const map={'Converted':'green','Qualified lead':'teal','Demo booked':'amber','Lead':'grey','Churned':'red'};
+  return `<span class="tag ${map[s]||'grey'}">${s}</span>`;
+}
+function healthTag(h){
+  const map={'Healthy':'green','Cooling':'amber','At risk':'red'};
+  return `<span class="tag ${map[h]||'grey'}">${h}</span>`;
+}
+function nameCell(n,sub){
+  return `<div class="cellname"><div class="av-sm" style="background:${avColor(n)}">${initials(n)}</div><div><div style="font-weight:600">${n}</div>${sub?`<div style="color:var(--muted-2);font-size:12px">${sub}</div>`:''}</div></div>`;
+}
+function miniBars(data,color){
+  const max=Math.max(...data.map(d=>d.v));
+  return `<div style="display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:10px">`+
+    data.map(d=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+      <div style="font-size:11px;color:var(--muted);font-weight:600">${(d.v/1000).toFixed(d.v>=10000?0:1)}k</div>
+      <div style="width:100%;max-width:38px;height:${(d.v/max)*100}%;background:linear-gradient(180deg,${color},${color}55);border-radius:7px 7px 0 0;min-height:4px"></div>
+      <div style="font-size:11px;color:var(--muted-2)">${d.m}</div></div>`).join('')+`</div>`;
+}
+
+function renderAll(){ renderAffiliate(); renderAdmin(); }
+
+function renderAffiliate(){
+  const conv=myReferrals.filter(r=>r.stage==='Converted');
+  const mrr=conv.reduce((a,r)=>a+r.mrr,0);
+  const myCut=Math.round(mrr*0.20);
+  const leads=myReferrals.filter(r=>r.stage==='Qualified lead'||r.stage==='Demo booked').length;
+  document.getElementById('affKpis').innerHTML=
+    kpi('Active accounts',conv.length,'+2 this month','up')+
+    kpi('Monthly recurring',fmt(myCut),'+€140','up')+
+    kpi('Open leads',leads,'2 in pipeline','flat')+
+    kpi('Lifetime earned','€11,480','+€2,240','up');
+  document.getElementById('affRecent').innerHTML=myReferrals.slice(0,5).map(r=>
+    `<tr><td>${nameCell(r.name,r.contact)}</td><td>${stageTag(r.stage)}</td><td>${r.mrr?fmt(r.mrr)+'/mo':'–'}</td><td style="color:var(--muted)">${r.since}</td></tr>`).join('');
+  document.getElementById('affRefKpis').innerHTML=
+    kpi('Total referrals',myReferrals.length)+
+    kpi('Converted',conv.length)+
+    kpi('In pipeline',leads)+
+    kpi('Conversion rate',Math.round(conv.length/myReferrals.length*100)+'%');
+  document.getElementById('affRefTable').innerHTML=myReferrals.map(r=>
+    `<tr><td>${nameCell(r.name)}</td><td style="color:var(--muted)">${r.contact}</td><td>${stageTag(r.stage)}</td><td>${r.mrr?fmt(r.mrr):'–'}</td><td style="font-weight:700;color:var(--teal-bright)">${r.mrr?fmt(Math.round(r.mrr*0.2))+'/mo':'–'}</td><td style="color:var(--muted)">${r.since}</td></tr>`).join('');
+  document.getElementById('affEarnKpis').innerHTML=
+    kpi('This month',fmt(2240),'+7%','up')+
+    kpi('Recurring base',fmt(myCut)+'/mo','12 accounts','flat')+
+    kpi('Lead bounties',fmt(600),'6 × €100','up')+
+    kpi('Lifetime',fmt(11480),'since Mar','up');
+  document.getElementById('earnChart').innerHTML=miniBars(myMonthly,'#0EB0A4');
+  const lb=[...affiliates].sort((a,b)=>b.revenue-a.revenue);
+  document.getElementById('affLb').innerHTML=lb.slice(0,7).map((a,i)=>
+    `<div class="lb-row ${a.me?'me':''}"><div class="lb-rank ${i<3?'top':''}">${i+1}</div><div class="av-sm" style="background:${avColor(a.name)}">${initials(a.name)}</div><div style="flex:1"><div class="lb-name">${a.name}${a.me?' <span class="tag teal" style="padding:1px 8px">You</span>':''}</div><div class="lb-sub">${a.tier} · ${a.accounts} accounts</div></div><div class="lb-val">${fmt(a.revenue)}</div></div>`).join('');
+  document.getElementById('affBadges').innerHTML=badges.map(b=>
+    `<div class="badge-chip ${b.earned?'earned':'locked'}"><div class="badge-ic">${b.ic}</div><div class="bn">${b.n}</div></div>`).join('');
+}
+
+function renderAdmin(){
+  const totalRev=affiliates.reduce((a,x)=>a+x.revenue,0);
+  const active=affiliates.filter(a=>a.accounts>0).length;
+  const atRisk=affiliates.filter(a=>a.health==='At risk').length;
+  const pending=applications.filter(a=>a.status==='pending').length;
+  document.getElementById('admKpis').innerHTML=
+    kpi('Active partners',active,'+3 this month','up')+
+    kpi('Revenue generated',fmt(totalRev),'+22% MoM','up')+
+    kpi('Partner payouts',fmt(Math.round(totalRev*0.2)),'this quarter','flat')+
+    kpi('At-risk partners',atRisk,'needs attention','down');
+  document.getElementById('admChart').innerHTML=miniBars(monthly,'#0EB0A4');
+  document.getElementById('admAlertsMini').innerHTML=churnAlerts.slice(0,3).map(a=>
+    `<div class="alert ${a.risk}"><div class="ab">${a.risk==='high'?'🔴':'🟠'}</div><div class="at"><div class="an">${a.name} <span class="tag ${a.risk==='high'?'red':'amber'}" style="padding:1px 8px">${a.risk==='high'?'High risk':'Cooling'}</span></div><div class="ar">${a.reason}</div></div></div>`).join('');
+  document.getElementById('appBadge').textContent=pending;
+  document.getElementById('churnBadge').textContent=churnAlerts.filter(a=>a.risk==='high').length;
+  const pendList=applications.filter(a=>a.status==='pending');
+  document.getElementById('admPendingMini').innerHTML=pendList.slice(0,3).map((a)=>
+    `<tr><td>${nameCell(a.name,a.email)}</td><td style="color:var(--muted)">${a.company}</td><td>${a.reach}</td><td style="color:var(--muted)">${a.applied}</td><td style="text-align:right"><button class="btn sm" onclick="decide('${a.email}','approve')">Approve</button></td></tr>`).join('')||`<tr><td colspan="5" style="color:var(--muted)">No pending applications 🎉</td></tr>`;
+  const appDetail=a=>`<td style="max-width:300px"><div style="color:var(--txt);font-size:13px;margin-bottom:5px">${a.bg||'–'}</div><div style="color:var(--muted-2);font-size:12px;margin-bottom:5px">Plan: ${a.pitch}</div>${a.linkedin?`<a href="https://${a.linkedin.replace(/^https?:\/\//,'')}" target="_blank" class="tag teal" style="padding:2px 8px;font-size:11px">in · LinkedIn ↗</a>`:''}</td>`;
+  document.getElementById('admAppsTable').innerHTML=applications.map((a)=>{
+    if(a.status==='approved') return `<tr style="opacity:.55"><td>${nameCell(a.name,a.email)}</td><td>${a.role}</td><td>${a.reach}</td>${appDetail(a)}<td style="color:var(--muted)">${a.applied}</td><td><span class="tag green">Approved ✓</span></td></tr>`;
+    if(a.status==='rejected') return `<tr style="opacity:.4"><td>${nameCell(a.name,a.email)}</td><td>${a.role}</td><td>${a.reach}</td>${appDetail(a)}<td style="color:var(--muted)">${a.applied}</td><td><span class="tag grey">Declined</span></td></tr>`;
+    return `<tr><td>${nameCell(a.name,a.email)}</td><td>${a.role}</td><td>${a.reach}</td>${appDetail(a)}<td style="color:var(--muted)">${a.applied}</td><td><div style="display:flex;gap:8px"><button class="btn sm" onclick="decide('${a.email}','approve')">Approve</button><button class="btn danger sm" onclick="decide('${a.email}','reject')">Decline</button></div></td></tr>`;
+  }).join('');
+  document.getElementById('affCount').textContent=affiliates.length+' partners';
+  document.getElementById('crmKpis').innerHTML=
+    kpi('Total partners',affiliates.length)+
+    kpi('Avg revenue / partner',fmt(Math.round(totalRev/affiliates.length)))+
+    kpi('Healthy',affiliates.filter(a=>a.health==='Healthy').length)+
+    kpi('Cooling / at risk',affiliates.filter(a=>a.health!=='Healthy').length);
+  document.getElementById('admCrmTable').innerHTML=[...affiliates].sort((a,b)=>b.revenue-a.revenue).map(a=>
+    `<tr><td>${nameCell(a.name,a.company)}</td><td><span class="tag ${a.tier==='Gold'?'gold':a.tier==='Silver'?'teal':'grey'}">${a.tier}</span></td><td>${a.accounts}</td><td style="font-weight:700">${fmt(a.revenue)}</td><td style="color:var(--muted)">${a.lastActive}d ago</td><td>${healthTag(a.health)}</td></tr>`).join('');
+  document.getElementById('churnKpis').innerHTML=
+    kpi('High risk',churnAlerts.filter(a=>a.risk==='high').length,'act now','down')+
+    kpi('Cooling',churnAlerts.filter(a=>a.risk==='med').length,'monitor','flat')+
+    kpi('Revenue at risk',fmt(18200),'across 5 partners','down')+
+    kpi('Saved this quarter','4 partners','via outreach','up');
+  document.getElementById('admAlerts').innerHTML=churnAlerts.map(a=>
+    `<div class="alert ${a.risk}"><div class="ab">${a.risk==='high'?'🔴':'🟠'}</div><div class="at"><div class="an">${nameCell(a.name)} <span class="tag ${a.risk==='high'?'red':'amber'}" style="padding:1px 8px">${a.risk==='high'?'High risk':'Cooling'}</span></div><div class="ar">${a.reason}</div><div class="aa">→ Recommended: ${a.action}</div></div><button class="btn ghost sm" onclick="toast('Re-engagement queued for ${a.name.split(' ')[0]}')">Act</button></div>`).join('');
+  const lb=[...affiliates].sort((a,b)=>b.revenue-a.revenue);
+  document.getElementById('admLb').innerHTML=lb.map((a,i)=>
+    `<div class="lb-row"><div class="lb-rank ${i<3?'top':''}">${i+1}</div><div class="av-sm" style="background:${avColor(a.name)}">${initials(a.name)}</div><div style="flex:1"><div class="lb-name">${a.name}</div><div class="lb-sub">${a.company} · ${a.tier}</div></div><div class="lb-val">${fmt(a.revenue)}</div></div>`).join('');
+}
+
+function decide(email,verdict){
+  const a=applications.find(x=>x.email===email);
+  if(!a) return;
+  if(verdict==='approve'){
+    a.status='approved';
+    affiliates.push({name:a.name,company:a.company,tier:'Bronze',accounts:0,revenue:0,lastActive:0,health:'Healthy'});
+    toast('✓ '+a.name.split(' ')[0]+' approved. Agreement generated & filed to Drive');
+  } else {
+    a.status='rejected';
+    toast(a.name.split(' ')[0]+' declined');
+  }
+  renderAdmin();
+}
+function copyLink(){
+  navigator.clipboard?.writeText('https://novarecruiter.com/r/marco-b').catch(()=>{});
+  toast('Referral link copied');
+}
+function openLogReferral(){ document.getElementById('screen-modal').style.display='grid'; }
+function closeModal(){ document.getElementById('screen-modal').style.display='none'; }
+function addReferral(){
+  const name=document.getElementById('lrName').value||'New Referral';
+  const email=document.getElementById('lrEmail').value||'contact@company.com';
+  myReferrals.unshift({name,contact:email,stage:'Lead',mrr:0,since:'just now'});
+  closeModal(); renderAffiliate(); affGo('aff-referrals');
+  toast('Referral logged. We\'ll track it from here');
+  document.getElementById('lrName').value='';document.getElementById('lrEmail').value='';
+}
+let toastT;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.innerHTML='✓ '+msg; t.classList.add('show');
+  clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+wireMenu('affMenu','app-affiliate');
+wireMenu('admMenu','app-admin');
+renderAll();
+</script>
+</body>
+</html>

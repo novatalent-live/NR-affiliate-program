@@ -3,8 +3,8 @@
 import { useState } from "react";
 
 const PLANS = {
-  starter: { price: 49, rate: 0.7, label: "Starter" },
-  growth: { price: 199, rate: 0.7, label: "Growth" },
+  starter: { payout: 30, label: "Starter" },
+  growth: { payout: 75, label: "Growth" },
 } as const;
 
 const fmt = (n: number) => "€" + n.toLocaleString("en-US");
@@ -19,14 +19,14 @@ export default function Calculator() {
   let total = 0;
   let sub = "";
   if (plan === "enterprise") {
-    const per = Math.round(size * 0.2);
+    const per = Math.round(size * 0.1);
     total = per * deals;
-    sub = `${deals} Enterprise deal${deals > 1 ? "s" : ""} × 20% of ${fmt(size)} (${fmt(per)} each)`;
+    sub = `${deals} Enterprise deal${deals > 1 ? "s" : ""} × 20% of first 6 months of ${fmt(size)} (${fmt(per)} each)`;
   } else {
     const p = PLANS[plan];
-    const per = p.price * p.rate;
+    const per = p.payout;
     total = per * count;
-    sub = `${count} ${p.label} client${count > 1 ? "s" : ""} × €${per.toFixed(2)}`;
+    sub = `${count} ${p.label} client${count > 1 ? "s" : ""} × €${per}`;
   }
 
   return (

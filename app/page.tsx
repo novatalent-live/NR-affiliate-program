@@ -31,12 +31,12 @@ export default function LandingPage() {
           </div>
           <div className="hero-stats">
             <div>
-              <div className="n">70%</div>
-              <div className="l">Your cut on Starter &amp; Growth</div>
+              <div className="n">€30–75</div>
+              <div className="l">Per Starter or Growth client</div>
             </div>
             <div>
               <div className="n">20%</div>
-              <div className="l">Of annual Enterprise deals</div>
+              <div className="l">On Enterprise (first 6 months)</div>
             </div>
             <div>
               <div className="n">30% off</div>
@@ -116,8 +116,8 @@ export default function LandingPage() {
               <div className="num">4</div>
               <h3>Earn</h3>
               <p>
-                Get a one-time commission for every client that converts: 70% on Starter and Growth,
-                20% on Enterprise. Track it all in real time.
+                Get a one-time commission for every client that converts: €30 on Starter, €75 on
+                Growth, 20% of the first 6 months on Enterprise. Track it all in real time.
               </p>
             </div>
           </div>
@@ -138,18 +138,18 @@ export default function LandingPage() {
             </div>
             <div className="icard">
               <div className="ic">💸</div>
-              <h3>70% on Starter &amp; Growth</h3>
+              <h3>€30 Starter · €75 Growth</h3>
               <p>
-                Earn 70% of the first month for every Starter or Growth client that converts. The
-                faster you refer, the faster you earn.
+                Earn a flat one-off for every client that converts: €30 on Starter, €75 on Growth.
+                The faster you refer, the faster you earn.
               </p>
             </div>
             <div className="icard">
               <div className="ic">🏢</div>
               <h3>20% of Enterprise deals</h3>
               <p>
-                Refer a company that closes an annual Enterprise contract and earn 20% of the deal.
-                Big networks, big payouts.
+                Refer a company that closes an annual Enterprise contract and earn 20% of their
+                first 6 months. Big networks, big payouts.
               </p>
             </div>
           </div>
@@ -237,8 +237,8 @@ export default function LandingPage() {
               <summary>How and when do I get paid?</summary>
               <p>
                 Payouts run monthly. You earn a one-time commission for each referred client that
-                converts: 70% of the first month on Starter and Growth, and 20% of the annual
-                contract on Enterprise.
+                converts: a flat €30 on Starter, €75 on Growth, and 20% of the first 6 months on
+                Enterprise.
               </p>
             </details>
             <details className="q">

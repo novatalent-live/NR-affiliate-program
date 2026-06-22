@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const PLANS = {
   starter: { payout: 30, label: "Starter" },
-  growth: { payout: 75, label: "Growth" },
+  growth: { payout: 100, label: "Growth" },
 } as const;
 
 const fmt = (n: number) => "€" + n.toLocaleString("en-US");
@@ -12,16 +12,16 @@ const fmt = (n: number) => "€" + n.toLocaleString("en-US");
 export default function Calculator() {
   const [plan, setPlan] = useState<"starter" | "growth" | "enterprise">("starter");
   const [count, setCount] = useState(5);
-  const [deals, setDeals] = useState(2);
+  const [deals, setDeals] = useState(1);
   const [size, setSize] = useState(12000);
 
   const isEnt = plan === "enterprise";
   let total = 0;
   let sub = "";
   if (plan === "enterprise") {
-    const per = Math.round(size * 0.1);
+    const per = Math.round(size * 0.2);
     total = per * deals;
-    sub = `${deals} Enterprise deal${deals > 1 ? "s" : ""} × 20% of first 6 months of ${fmt(size)} (${fmt(per)} each)`;
+    sub = `${deals} Enterprise deal${deals > 1 ? "s" : ""} × 20% of annual ${fmt(size)} (${fmt(per)} each)`;
   } else {
     const p = PLANS[plan];
     const per = p.payout;

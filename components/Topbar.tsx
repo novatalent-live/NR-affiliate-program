@@ -1,10 +1,11 @@
 import Link from "next/link";
+import NovaMark from "./NovaMark";
 
 export default function Topbar({ landing = false }: { landing?: boolean }) {
   return (
     <header className="topbar">
       <Link href="/" className="brand">
-        <div className="logo">N</div>Nova Recruiter <span className="sub">Partners</span>
+        <NovaMark className="logo" />Nova Recruiter <span className="sub">Partners</span>
       </Link>
       {landing && (
         <nav className="nav-links">

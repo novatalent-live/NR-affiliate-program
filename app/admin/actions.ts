@@ -1,8 +1,22 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getProfile } from "@/lib/auth";
+
+// URL base de la app para esta request (local o producción), para que el enlace
+// de invitación redirija a /account en el entorno correcto. Debe estar en la
+// allowlist de Supabase (Authentication -> URL Configuration).
+async function appBaseUrl(): Promise<string> {
+  const h = await headers();
+  const origin = h.get("origin");
+  if (origin) return origin;
+  const host = h.get("host") ?? "localhost:3000";
+  const proto =
+    h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}`;
+}
 
 type Result<T = undefined> =
   | ({ ok: true } & (T extends undefined ? object : { data: T }))
@@ -69,9 +83,11 @@ export async function approveApplication(
     .eq("id", applicationId);
 
   // Enlace para fijar contraseña (recovery). El admin se lo comparte al affiliate.
+  const base = await appBaseUrl();
   const { data: linkData } = await admin.auth.admin.generateLink({
     type: "recovery",
     email: app.email,
+    options: { redirectTo: `${base}/account` },
   });
   const inviteLink = linkData?.properties?.action_link ?? null;
 
@@ -183,9 +199,11 @@ export async function createUserManually(input: {
   });
   if (profErr) return { ok: false, error: profErr.message };
 
+  const base = await appBaseUrl();
   const { data: linkData } = await admin.auth.admin.generateLink({
     type: "recovery",
     email,
+    options: { redirectTo: `${base}/account` },
   });
   const inviteLink = linkData?.properties?.action_link ?? null;
 

@@ -26,7 +26,7 @@ export default function LandingPage() {
   return (
     <div className={styles.page}>
       <nav>
-        <a
+        <Link
           className={styles.logo}
           href="/"
           aria-label="Nova Recruiter"

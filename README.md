@@ -1,66 +1,69 @@
 # Nova Recruiter Partners — Affiliate Program
 
-Hackathon project: a recruiter affiliate program for **Nova Recruiter** that lets recruiters monetize by referring new leads (companies/recruiters who become Nova Recruiter customers).
+Programa de afiliados para **Nova Recruiter**: recruiters refieren empresas/leads
+que se convierten en clientes de pago y cobran una comisión one-time por cada
+conversión. App web con dos roles: **affiliate** y **admin**.
 
-## What it is
+## Stack
 
-A **Next.js (App Router + TypeScript)** web app on Nova's dark/teal brand, with an affiliate role and an admin role. Currently runs on seeded mock data; real auth + database (Supabase) is the next phase.
+- **Next.js 16** (App Router + TypeScript). En Next 16 el middleware se llama
+  `proxy` y vive en `proxy.ts` (ver `AGENTS.md`).
+- **React 19**.
+- **Supabase** (`@supabase/ssr`) para auth + base de datos de la app, con RLS.
+- **postgres** (`postgres.js`) para leer el **warehouse analítico** (solo lectura).
+- Despliegue en **Vercel** (cron diario para el sync).
 
-### Surfaces / routes
-| Route | Description |
-|-------|-------------|
-| `/` | Landing — program info, incentives, how-it-works, tiers, FAQ, CTA |
-| `/apply` | Public application form (LinkedIn + background required) |
-| `/login` | Partner login + demo-account quick-fill |
-| `/dashboard` | Affiliate app — overview, referrals, earnings, leaderboard, agreement |
-| `/admin` | Admin app — KPIs, applications queue, affiliate CRM, churn radar, leaderboard |
+### Rutas
+| Ruta | Descripción |
+|------|-------------|
+| `/` | Landing de marketing (incentivos, calculadora, FAQ, CTA) |
+| `/apply` | Formulario público de solicitud → tabla `applications` |
+| `/login` | Login de partner (Supabase password) |
+| `/onboarding` | Checklist de alta del affiliate (4 pasos) |
+| `/dashboard` | App del affiliate: clientes atribuidos, cupón, comisiones, tier |
+| `/admin` | App de admin: solicitudes, CRM de affiliates, asignación de cupones |
+| `/api/sync` | Job (cron 06:00 + botón admin) que sincroniza cupones y atribución |
 
-## Run it locally
+## Modelo de datos (`supabase/migrations/`)
+
+`profiles`, `applications`, `coupon_assignments`, `coupon_catalog`,
+`attributed_clients`. La seguridad es por RLS; las escrituras de admin/sync van
+con el cliente service-role. Detalle en `AGENTS.md` y en los comentarios de la
+migración `0001_init.sql`.
+
+## Comisiones (`lib/payouts.ts`)
+
+One-time por cliente convertido, según el plan que contrata el cliente:
+Starter 30 € · Growth 100 € · Enterprise 20 % del valor anual del deal. El tier
+del affiliate (Bronze/Silver/Gold) lo recalcula el sync según el nº de clientes
+activos de pago (`lib/tier.ts`).
+
+## Arrancarlo en local
 
 ```bash
 npm install
-npm run dev
+cp .env.example .env.local   # rellenar con las claves de Supabase
+npm run dev                  # http://localhost:3000
 ```
 
-Then open http://localhost:3000.
-Requires **Node 18+** (built on Node 24).
+Requiere **Node 18+**. La configuración de Supabase, el alta del primer admin y
+el sync están en **`docs/ADMIN_SETUP.md`**.
 
-## Project structure
+## Scripts
 
+```bash
+npm run dev     # desarrollo
+npm run build   # build de producción
+npm run lint    # eslint
+npm run test    # tests (Vitest) — lógica de comisiones y tier
 ```
-app/
-  layout.tsx        root layout (Inter font, metadata)
-  globals.css       all brand CSS (ported from the original prototype)
-  page.tsx          landing page
-  apply/page.tsx    application form
-  login/page.tsx    login
-  dashboard/page.tsx  affiliate app
-  admin/page.tsx    admin app
-components/
-  Topbar.tsx        public top bar
-  AppTopbar.tsx     in-app top bar (role switch + logout)
-lib/
-  mock.ts           seed/mock data + TypeScript types  ← swap for Supabase queries
-  ui.tsx            shared render helpers (KPI, tags, charts, name cells)
-design-reference/   original single-file HTML prototype (reference only)
-```
+
+## Estado y pendientes
+
+El estado vivo del proyecto y las tareas pendientes están en **`PLAN.md`**.
 
 ## Team workflow
 
-- `main` is the stable branch. **Don't commit directly to it.**
-- Each person works on a feature branch: `git checkout -b feature/your-name-thing`
-- Push your branch and open a Pull Request for review before merging into `main`.
-- Pull `main` often: `git checkout main && git pull` (then `npm install` if `package.json` changed).
-- Keep the repo **outside OneDrive** (e.g. `C:\dev\nova-affiliate`) — OneDrive corrupts git.
-
-## Status
-
-Working Next.js prototype on mock data. All routes build and serve. Next phase: Supabase auth + persistence (application funnel saves, dashboards read live data).
-
-## Open items
-
-- Wire Supabase: real login (replace the `demo` flow), persist applications, live dashboard data.
-- Decide whether to add a 100–250 network-reach bucket.
-- Wire churn alerts to send real Slack/Gmail nudges.
-- Connect Metabase / live data for referral/performance metrics.
-- Optional: pitch deck.
+- `main` es la rama estable. **No commitear directo a `main`.**
+- Cada persona trabaja en una rama `feature/...` y abre un Pull Request.
+- Mantener el repo **fuera de OneDrive** (corrompe git). Ver `SETUP.md`.

@@ -49,21 +49,31 @@ Pull `main` often: `git checkout main && git pull` (then `npm install` if deps c
 
 ## 3. The codebase is split so you don't collide
 
-The app is **Next.js (App Router + TypeScript)** — already refactored into separate files so four people can work in parallel without constant conflicts. Each route/area is a different file:
+The app is **Next.js 16 (App Router + TypeScript) on Supabase** — refactored into
+separate files so several people can work in parallel without constant conflicts:
 
 ```
-app/page.tsx           landing
-app/apply/page.tsx     application form
-app/login/page.tsx     login
-app/dashboard/page.tsx affiliate app
-app/admin/page.tsx     admin app
-app/globals.css        all brand CSS
-lib/mock.ts            seed/mock data + types  (swap for Supabase later)
-lib/ui.tsx             shared UI helpers (KPI, tags, charts)
-components/            shared top bars
+app/page.tsx            landing
+app/apply/                application form + server action
+app/login/page.tsx      login (Supabase password auth)
+app/onboarding/           affiliate onboarding checklist + action
+app/dashboard/            affiliate app (reads live data via RLS)
+app/admin/                admin app + server actions (approve, assign coupon)
+app/api/sync/route.ts   cron + admin sync job (warehouse -> attributed_clients)
+proxy.ts                route guards (Next 16 middleware)
+lib/auth.ts             session/profile helpers (requireProfile/requireAdmin)
+lib/env.ts              centralized env-var access + validation
+lib/supabase/           Supabase clients (browser / server / service-role)
+lib/warehouse.ts        read-only warehouse queries (attribution, coupons)
+lib/payouts.ts          commission model     lib/tier.ts  tier rules
+lib/types.ts            domain types         lib/*.test.ts  unit tests
+supabase/migrations/    SQL schema + RLS
 ```
 
-Touch shared files (`globals.css`, `lib/`) sparingly and in small PRs — those are the only real collision points.
+Setup of Supabase, the first admin, and the sync is in **`docs/ADMIN_SETUP.md`**.
+Touch shared files (`globals.css`, `lib/`) sparingly and in small PRs — those are
+the only real collision points. (The original single-file HTML prototype lives in
+`design-reference/` for reference only; there is no longer a `lib/mock.ts`.)
 
 ## 4. Suggested division of work
 

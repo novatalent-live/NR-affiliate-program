@@ -1,7 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Topbar from "@/components/Topbar";
+import { completeOnboarding } from "./actions";
 
 const HELP = "https://novarecruiterhelpcenter.netlify.app/#";
 const NR_LOGIN = "https://recruiter.novatalent.com/login";
@@ -179,6 +180,19 @@ export default function OnboardingPage() {
   const progress = Math.round(
     ([1, 2, 3, 4].filter((id) => done.has(id) || id === 1).length / 4) * 100
   );
+
+  // Al completar los 4 pasos, persiste onboarded_at en el profile (una sola vez).
+  // Usamos un ref como guard (no necesita re-render) para no llamar setState
+  // dentro del effect.
+  const persisted = useRef(false);
+  useEffect(() => {
+    if (allDone && !persisted.current) {
+      persisted.current = true;
+      completeOnboarding().then((res) => {
+        if (!res.ok) persisted.current = false; // reintenta si falló
+      });
+    }
+  }, [allDone]);
 
   return (
     <>

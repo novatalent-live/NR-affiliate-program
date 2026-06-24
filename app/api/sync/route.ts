@@ -6,7 +6,9 @@ import {
   fetchCouponCatalog,
   closeWarehouse,
 } from "@/lib/warehouse";
-import { payoutForClient } from "@/lib/payouts";
+import { payoutForClient, isPayablePlan } from "@/lib/payouts";
+import { tierForPayableClients } from "@/lib/tier";
+import { cronSecret } from "@/lib/env";
 import type { PlanTier } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -17,9 +19,18 @@ const ALLOWED_TIERS = new Set(["Free", "Starter", "Growth", "Enterprise"]);
 // Autoriza: o bien viene de Vercel Cron (Bearer CRON_SECRET), o bien es una
 // sesión admin (botón "Refrescar" en el panel).
 async function isAuthorized(request: NextRequest): Promise<boolean> {
-  const secret = process.env.CRON_SECRET;
+  const secret = cronSecret();
   const auth = request.headers.get("authorization");
-  if (secret && auth === `Bearer ${secret}`) return true;
+  if (secret) {
+    if (auth === `Bearer ${secret}`) return true;
+  } else {
+    // En producción el cron de Vercel necesita CRON_SECRET para autenticarse.
+    // Si falta, dejamos traza pero NO abrimos el endpoint: el fallback de abajo
+    // sigue exigiendo una sesión admin, así que un request anónimo no pasa.
+    console.warn(
+      "[sync] CRON_SECRET no configurado: el cron de Vercel no podrá autenticarse; solo se permite el sync con sesión admin.",
+    );
+  }
 
   const supabase = await createClient();
   const {
@@ -30,9 +41,23 @@ async function isAuthorized(request: NextRequest): Promise<boolean> {
   );
 }
 
+// Un cliente cuenta para el tier si está en plan de pago y activo. Los valores
+// concretos de estado del warehouse son asunción a verificar (Fase 6).
+function isActivePayable(
+  plan: PlanTier | null,
+  subscriptionStatus: string | null,
+  clientStatus: string | null,
+): boolean {
+  if (!isPayablePlan(plan)) return false;
+  const sub = (subscriptionStatus ?? "").toLowerCase();
+  if (sub) return sub === "active" || sub === "trialing";
+  return (clientStatus ?? "").toUpperCase() === "ACTIVE";
+}
+
 async function runSync() {
   const admin = createAdminClient();
   const now = new Date().toISOString();
+  console.log("[sync] iniciando", now);
 
   // 1) Catálogo de promotion codes de Stripe (para que el admin elija al asignar).
   const catalog = await fetchCouponCatalog();
@@ -73,6 +98,7 @@ async function runSync() {
 
   // 3) Atribución: una fila por empresa cliente.
   const rows = await fetchAttribution();
+  let enterpriseMissingValue = 0;
   const records = rows.map((r) => {
     const affiliate_id =
       (r.promotion_code && byCode.get(r.promotion_code.toLowerCase())) ||
@@ -83,6 +109,10 @@ async function runSync() {
       r.plan_tier && ALLOWED_TIERS.has(r.plan_tier)
         ? (r.plan_tier as PlanTier)
         : null;
+    // El valor anual llega del warehouse como numeric -> string; normalizamos.
+    const annualValue =
+      r.annual_value_eur != null ? Number(r.annual_value_eur) : null;
+    if (plan === "Enterprise" && !annualValue) enterpriseMissingValue++;
     return {
       recruiter_client_id: r.recruiter_client_id,
       company_name: r.company_name,
@@ -93,11 +123,16 @@ async function runSync() {
       plan_tier: plan,
       subscription_status: r.subscription_status,
       affiliate_id,
-      payout_amount: payoutForClient(plan), // Enterprise requiere valor anual (pendiente v2)
+      payout_amount: payoutForClient(plan, annualValue),
       converted_at: r.converted_at,
       last_synced_at: now,
     };
   });
+  if (enterpriseMissingValue > 0) {
+    console.warn(
+      `[sync] ${enterpriseMissingValue} cliente(s) Enterprise sin valor anual en el warehouse: su comisión queda en 0 hasta resolver el dato.`,
+    );
+  }
 
   let upserted = 0;
   const chunkSize = 500;
@@ -110,12 +145,53 @@ async function runSync() {
     upserted += chunk.length;
   }
 
-  return {
+  // 4) Tier de cada affiliate = f(nº de clientes activos de pago atribuidos).
+  // Cuenta sobre los records recién materializados y actualiza solo los que
+  // cambian. La escritura de `tier` la permite el trigger por operar con el
+  // service-role (ver migración 0002).
+  const payableByAffiliate = new Map<string, number>();
+  for (const rec of records) {
+    if (
+      rec.affiliate_id &&
+      isActivePayable(rec.plan_tier, rec.subscription_status, rec.client_status)
+    ) {
+      payableByAffiliate.set(
+        rec.affiliate_id,
+        (payableByAffiliate.get(rec.affiliate_id) ?? 0) + 1,
+      );
+    }
+  }
+
+  const { data: affiliates, error: affErr } = await admin
+    .from("profiles")
+    .select("id, tier")
+    .eq("role", "affiliate");
+  if (affErr) throw affErr;
+
+  let tierUpdates = 0;
+  for (const aff of affiliates ?? []) {
+    const newTier = tierForPayableClients(payableByAffiliate.get(aff.id) ?? 0);
+    if (newTier !== aff.tier) {
+      const { error } = await admin
+        .from("profiles")
+        .update({ tier: newTier })
+        .eq("id", aff.id);
+      if (error) throw error;
+      tierUpdates++;
+    }
+  }
+
+  const summary = {
     coupon_catalog: catalog.length,
     attribution_rows: rows.length,
     attributed_clients_upserted: upserted,
     matched_to_affiliate: records.filter((r) => r.affiliate_id).length,
+    unmatched: records.filter((r) => !r.affiliate_id).length,
+    enterprise_missing_value: enterpriseMissingValue,
+    tier_updates: tierUpdates,
   };
+  console.log("[sync] completado:", summary);
+  return summary;
 }
 
 async function handle(request: NextRequest) {

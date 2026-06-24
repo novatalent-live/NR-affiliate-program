@@ -1,29 +1,10 @@
 import "server-only";
-import postgres from "postgres";
+import { getDataSource } from "@/lib/datasource";
 
 // Acceso SOLO LECTURA al warehouse analítico (database 2 / esquema raw).
-// La connection string debe ser de un rol read-only. Se usa exclusivamente en
-// el job de sync (server). El cliente nunca importa este módulo.
-
-let sql: ReturnType<typeof postgres> | null = null;
-
-function db() {
-  if (!sql) {
-    const url = process.env.WAREHOUSE_DATABASE_URL;
-    if (!url) {
-      throw new Error("WAREHOUSE_DATABASE_URL no está configurada");
-    }
-    sql = postgres(url, {
-      // El warehouse gestionado normalmente exige SSL. Si tu URL ya lleva
-      // sslmode, postgres.js lo respeta; 'require' no verifica CA.
-      ssl: process.env.WAREHOUSE_SSL === "disable" ? false : "require",
-      prepare: false, // compatibilidad con pgbouncer/poolers
-      max: 2,
-      idle_timeout: 20,
-    });
-  }
-  return sql;
-}
+// Define las queries; la EJECUCIÓN la delega en el DataSource elegido por la env
+// DATA_SOURCE (postgres directo o API de Metabase, ver lib/datasource/). Se usa
+// exclusivamente en el job de sync (server). El cliente nunca importa esto.
 
 export type WarehouseAttributionRow = {
   recruiter_client_id: number;
@@ -36,6 +17,9 @@ export type WarehouseAttributionRow = {
   coupon_id: string | null;
   plan_tier: string | null;
   subscription_status: string | null;
+  // Valor anual estimado del deal en EUR (solo se usa para la comisión
+  // Enterprise = 20% anual). numeric -> postgres.js lo devuelve como string.
+  annual_value_eur: number | string | null;
 };
 
 export type WarehouseCouponRow = {
@@ -104,7 +88,27 @@ sub as (
   select distinct on (s.customer)
          s.customer,
          s.status as subscription_status,
-         prod.name as plan_tier
+         prod.name as plan_tier,
+         -- Valor anual estimado del deal (solo relevante para Enterprise).
+         -- ASUNCIÓN A VERIFICAR contra el warehouse real (Fase 6 del plan): que
+         -- el precio viva en items.data[0].price con unit_amount (céntimos),
+         -- recurring.{interval, interval_count} y quantity en el item. Si la
+         -- forma real difiere, ajustar aquí (devuelve null si falta unit_amount,
+         -- y entonces el payout Enterprise cae a 0 con log en el sync).
+         case
+           when (s.items->'data'->0->'price'->>'unit_amount') is null then null
+           else round(
+             (s.items->'data'->0->'price'->>'unit_amount')::numeric / 100.0
+             * coalesce((s.items->'data'->0->>'quantity')::numeric, 1)
+             * case (s.items->'data'->0->'price'->'recurring'->>'interval')
+                 when 'year'  then 1.0  / coalesce((s.items->'data'->0->'price'->'recurring'->>'interval_count')::numeric, 1)
+                 when 'month' then 12.0 / coalesce((s.items->'data'->0->'price'->'recurring'->>'interval_count')::numeric, 1)
+                 when 'week'  then 52.0 / coalesce((s.items->'data'->0->'price'->'recurring'->>'interval_count')::numeric, 1)
+                 when 'day'   then 365.0/ coalesce((s.items->'data'->0->'price'->'recurring'->>'interval_count')::numeric, 1)
+                 else 1.0
+               end
+           )
+         end as annual_value_eur
   from raw.stripe_recruiter_subscriptions s
   left join raw.stripe_recruiter_products prod
     on prod.id = coalesce(s.plan->>'product', s.items->'data'->0->'price'->>'product')
@@ -119,7 +123,8 @@ select rc.id            as recruiter_client_id,
        r.coupon_name,
        r.coupon_id,
        sub.plan_tier,
-       sub.subscription_status
+       sub.subscription_status,
+       sub.annual_value_eur
 from ranked r
 join raw.recruiter_client rc on rc.provider_customer_id = r.stripe_customer_id
 left join sub on sub.customer = r.stripe_customer_id
@@ -139,18 +144,15 @@ from raw.stripe_recruiter_promotion_codes pc
 `;
 
 export async function fetchAttribution(): Promise<WarehouseAttributionRow[]> {
-  const rows = await db().unsafe(ATTRIBUTION_QUERY);
+  const rows = await getDataSource().query(ATTRIBUTION_QUERY);
   return rows as unknown as WarehouseAttributionRow[];
 }
 
 export async function fetchCouponCatalog(): Promise<WarehouseCouponRow[]> {
-  const rows = await db().unsafe(COUPON_CATALOG_QUERY);
+  const rows = await getDataSource().query(COUPON_CATALOG_QUERY);
   return rows as unknown as WarehouseCouponRow[];
 }
 
 export async function closeWarehouse() {
-  if (sql) {
-    await sql.end({ timeout: 5 });
-    sql = null;
-  }
+  await getDataSource().close?.();
 }

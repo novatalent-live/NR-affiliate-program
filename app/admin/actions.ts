@@ -139,3 +139,111 @@ export async function assignCoupon(
   revalidatePath("/admin");
   return { ok: true };
 }
+
+// Alta manual de una cuenta (affiliate o admin) sin pasar por el funnel /apply.
+// Crea el usuario auth (rol en app_metadata), su profile y un enlace de
+// invitación para que fije su contraseña. Misma mecánica que approveApplication.
+export async function createUserManually(input: {
+  email: string;
+  full_name: string;
+  company?: string | null;
+  role?: "affiliate" | "admin";
+}): Promise<Result<{ inviteLink: string | null }>> {
+  const adminId = await assertAdmin();
+  if (!adminId) return { ok: false, error: "forbidden" };
+
+  const email = input.email.trim().toLowerCase();
+  if (!email || !email.includes("@")) return { ok: false, error: "invalid_email" };
+  const role = input.role === "admin" ? "admin" : "affiliate";
+  const fullName = input.full_name.trim();
+
+  const admin = createAdminClient();
+
+  const { data: created, error: createErr } = await admin.auth.admin.createUser({
+    email,
+    email_confirm: true,
+    app_metadata: { role },
+    user_metadata: { full_name: fullName },
+  });
+  if (createErr || !created.user) {
+    return { ok: false, error: createErr?.message ?? "could_not_create_user" };
+  }
+
+  const { error: profErr } = await admin.from("profiles").insert({
+    id: created.user.id,
+    email,
+    full_name: fullName,
+    company: input.company?.trim() || null,
+    role,
+    status: "active",
+    referral_slug:
+      role === "affiliate"
+        ? slugify(fullName, created.user.id.slice(0, 8))
+        : null,
+  });
+  if (profErr) return { ok: false, error: profErr.message };
+
+  const { data: linkData } = await admin.auth.admin.generateLink({
+    type: "recovery",
+    email,
+  });
+  const inviteLink = linkData?.properties?.action_link ?? null;
+
+  revalidatePath("/admin");
+  return { ok: true, data: { inviteLink } };
+}
+
+// Alta/edición manual de un promotion code en el catálogo, sin depender del sync
+// de Stripe. La PK manual se deriva del código (prefijo "manual_").
+export async function createCoupon(input: {
+  code: string;
+  coupon_name?: string | null;
+  percent_off?: number | null;
+  amount_off?: number | null;
+}): Promise<Result> {
+  const adminId = await assertAdmin();
+  if (!adminId) return { ok: false, error: "forbidden" };
+
+  const code = input.code.trim();
+  if (!code) return { ok: false, error: "code_required" };
+
+  const admin = createAdminClient();
+  const promotion_code_id = "manual_" + code.toLowerCase().replace(/[^a-z0-9]+/g, "_");
+
+  const { error } = await admin.from("coupon_catalog").upsert(
+    {
+      promotion_code_id,
+      code,
+      coupon_name: input.coupon_name?.trim() || null,
+      percent_off: input.percent_off ?? null,
+      amount_off: input.amount_off ?? null,
+      active: true,
+      synced_at: new Date().toISOString(),
+    },
+    { onConflict: "promotion_code_id" },
+  );
+  if (error) return { ok: false, error: error.message };
+
+  revalidatePath("/admin");
+  return { ok: true };
+}
+
+// Borra un promotion code del catálogo. Solo deja borrar los creados a mano
+// (prefijo "manual_"); los sincronizados desde Stripe los gestiona el sync.
+export async function deleteCoupon(promotionCodeId: string): Promise<Result> {
+  const adminId = await assertAdmin();
+  if (!adminId) return { ok: false, error: "forbidden" };
+  if (!promotionCodeId.startsWith("manual_")) {
+    return { ok: false, error: "only_manual_coupons_deletable" };
+  }
+
+  const admin = createAdminClient();
+  const { error } = await admin
+    .from("coupon_catalog")
+    .delete()
+    .eq("promotion_code_id", promotionCodeId);
+  if (error) return { ok: false, error: error.message };
+
+  revalidatePath("/admin");
+  return { ok: true };
+}

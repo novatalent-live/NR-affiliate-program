@@ -41,6 +41,9 @@ export default function AppTopbar({
           </button>
         </div>
       )}
+      <Link className="btn ghost sm" href="/account" style={{ marginRight: 8 }}>
+        Password
+      </Link>
       <button className="btn ghost sm" onClick={logout}>
         Log out
       </button>

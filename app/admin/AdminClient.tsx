@@ -11,14 +11,22 @@ import type {
   CouponCatalogEntry,
   Profile,
 } from "@/lib/types";
-import { approveApplication, rejectApplication, assignCoupon } from "./actions";
+import {
+  approveApplication,
+  rejectApplication,
+  assignCoupon,
+  createUserManually,
+  createCoupon,
+  deleteCoupon,
+} from "./actions";
 
-type Page = "overview" | "applications" | "affiliates" | "leaderboard";
+type Page = "overview" | "applications" | "affiliates" | "coupons" | "leaderboard";
 
 const MENU: { pg: Page; icon: string; label: string }[] = [
   { pg: "overview", icon: "◇", label: "Overview" },
   { pg: "applications", icon: "⊕", label: "Applications" },
   { pg: "affiliates", icon: "⊞", label: "Affiliate CRM" },
+  { pg: "coupons", icon: "▦", label: "Coupons" },
   { pg: "leaderboard", icon: "★", label: "Leaderboard" },
 ];
 
@@ -43,6 +51,19 @@ export default function AdminClient({
   const [inviteLink, setInviteLink] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [pending, startTransition] = useTransition();
+  const [showNewUser, setShowNewUser] = useState(false);
+  const [nu, setNu] = useState({
+    email: "",
+    full_name: "",
+    company: "",
+    role: "affiliate" as "affiliate" | "admin",
+  });
+  const [nc, setNc] = useState({
+    code: "",
+    coupon_name: "",
+    percent_off: "",
+    amount_off: "",
+  });
 
   function showToast(msg: string) {
     setToast(msg);
@@ -133,6 +154,54 @@ export default function AdminClient({
             : "Could not assign: " + res.error,
         );
       }
+    });
+  }
+
+  function onCreateUser() {
+    if (!nu.email.trim()) return;
+    startTransition(async () => {
+      const res = await createUserManually({
+        email: nu.email,
+        full_name: nu.full_name,
+        company: nu.company,
+        role: nu.role,
+      });
+      if (res.ok) {
+        setShowNewUser(false);
+        setNu({ email: "", full_name: "", company: "", role: "affiliate" });
+        setInviteLink(res.data.inviteLink);
+        showToast("Account created. Share the set-password link.");
+        router.refresh();
+      } else {
+        showToast("Could not create: " + res.error);
+      }
+    });
+  }
+
+  function onCreateCoupon() {
+    if (!nc.code.trim()) return;
+    startTransition(async () => {
+      const res = await createCoupon({
+        code: nc.code,
+        coupon_name: nc.coupon_name || null,
+        percent_off: nc.percent_off ? Number(nc.percent_off) : null,
+        amount_off: nc.amount_off ? Number(nc.amount_off) : null,
+      });
+      if (res.ok) {
+        setNc({ code: "", coupon_name: "", percent_off: "", amount_off: "" });
+        showToast("Coupon saved");
+        router.refresh();
+      } else {
+        showToast("Could not save: " + res.error);
+      }
+    });
+  }
+
+  function onDeleteCoupon(promotionCodeId: string) {
+    startTransition(async () => {
+      const res = await deleteCoupon(promotionCodeId);
+      showToast(res.ok ? "Coupon deleted" : "Could not delete: " + res.error);
+      if (res.ok) router.refresh();
     });
   }
 
@@ -336,7 +405,12 @@ export default function AdminClient({
                   <h1>Affiliate CRM</h1>
                   <p>Assign each partner their coupon code and track what they bring in.</p>
                 </div>
-                <span className="tag grey">{affiliates.length} partners</span>
+                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                  <span className="tag grey">{affiliates.length} partners</span>
+                  <button className="btn sm" onClick={() => setShowNewUser(true)}>
+                    + New account
+                  </button>
+                </div>
               </div>
               <div className="kpis">
                 <Kpi label="Total partners" value={affiliates.length} />
@@ -385,6 +459,134 @@ export default function AdminClient({
                     )}
                   </tbody>
                 </table>
+              </div>
+            </section>
+          )}
+
+          {page === "coupons" && (
+            <section className="page active">
+              <div className="ph">
+                <div>
+                  <h1>Coupons</h1>
+                  <p>
+                    Promotion codes available to assign. Add them by hand, or let
+                    the sync import them from Stripe.
+                  </p>
+                </div>
+                <span className="tag grey">{catalog.length} codes</span>
+              </div>
+              <div className="card" style={{ marginBottom: 18 }}>
+                <div className="chead">
+                  <h3>Add a coupon</h3>
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 10,
+                    flexWrap: "wrap",
+                    alignItems: "flex-end",
+                  }}
+                >
+                  <div className="field" style={{ margin: 0 }}>
+                    <label>Code</label>
+                    <input
+                      value={nc.code}
+                      onChange={(e) => setNc({ ...nc, code: e.target.value })}
+                      placeholder="JORDIVILA"
+                    />
+                  </div>
+                  <div className="field" style={{ margin: 0 }}>
+                    <label>Name (optional)</label>
+                    <input
+                      value={nc.coupon_name}
+                      onChange={(e) => setNc({ ...nc, coupon_name: e.target.value })}
+                      placeholder="Jordi Vila discount"
+                    />
+                  </div>
+                  <div className="field" style={{ margin: 0, maxWidth: 110 }}>
+                    <label>% off</label>
+                    <input
+                      type="number"
+                      value={nc.percent_off}
+                      onChange={(e) => setNc({ ...nc, percent_off: e.target.value })}
+                      placeholder="20"
+                    />
+                  </div>
+                  <div className="field" style={{ margin: 0, maxWidth: 110 }}>
+                    <label>€ off</label>
+                    <input
+                      type="number"
+                      value={nc.amount_off}
+                      onChange={(e) => setNc({ ...nc, amount_off: e.target.value })}
+                      placeholder="100"
+                    />
+                  </div>
+                  <button
+                    className="btn"
+                    disabled={pending || !nc.code.trim()}
+                    onClick={onCreateCoupon}
+                  >
+                    Add coupon
+                  </button>
+                </div>
+              </div>
+              <div className="card">
+                {catalog.length === 0 ? (
+                  <p className="csub" style={{ margin: 0 }}>
+                    No coupons yet. Add one above, or run the sync to import them
+                    from Stripe.
+                  </p>
+                ) : (
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Discount</th>
+                        <th>Source</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {catalog.map((c) => {
+                        const manual = c.promotion_code_id.startsWith("manual_");
+                        const discount =
+                          c.percent_off != null
+                            ? `${c.percent_off}% off`
+                            : c.amount_off != null
+                              ? `${c.amount_off} € off`
+                              : "–";
+                        return (
+                          <tr key={c.promotion_code_id}>
+                            <td style={{ fontWeight: 600 }}>{c.code}</td>
+                            <td style={{ color: "var(--muted)" }}>
+                              {c.coupon_name ?? "–"}
+                            </td>
+                            <td>{discount}</td>
+                            <td>
+                              {manual ? (
+                                <span className="tag grey">Manual</span>
+                              ) : (
+                                <span className="tag teal">Stripe</span>
+                              )}
+                            </td>
+                            <td style={{ textAlign: "right" }}>
+                              {manual && (
+                                <button
+                                  className="btn danger sm"
+                                  disabled={pending}
+                                  onClick={() => onDeleteCoupon(c.promotion_code_id)}
+                                >
+                                  Delete
+                                </button>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                )}
               </div>
             </section>
           )}
@@ -455,6 +657,75 @@ export default function AdminClient({
             </button>
             <div className="demo-accts">
               <button onClick={() => setInviteLink(null)}>Close</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showNewUser && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 120,
+            background: "rgba(0,0,0,.6)",
+            display: "grid",
+            placeItems: "center",
+          }}
+        >
+          <div className="auth-card" style={{ maxWidth: 460 }}>
+            <h2>Create an account</h2>
+            <p className="sub">
+              Provisions the user and gives you a one-time link for them to set
+              their password.
+            </p>
+            <div className="field">
+              <label>Email</label>
+              <input
+                type="email"
+                value={nu.email}
+                onChange={(e) => setNu({ ...nu, email: e.target.value })}
+                placeholder="partner@agency.com"
+              />
+            </div>
+            <div className="field">
+              <label>Full name</label>
+              <input
+                value={nu.full_name}
+                onChange={(e) => setNu({ ...nu, full_name: e.target.value })}
+                placeholder="Jordi Vila"
+              />
+            </div>
+            <div className="field">
+              <label>Company (optional)</label>
+              <input
+                value={nu.company}
+                onChange={(e) => setNu({ ...nu, company: e.target.value })}
+                placeholder="Vila Talent"
+              />
+            </div>
+            <div className="field">
+              <label>Role</label>
+              <select
+                value={nu.role}
+                onChange={(e) =>
+                  setNu({ ...nu, role: e.target.value as "affiliate" | "admin" })
+                }
+              >
+                <option value="affiliate">Affiliate</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button
+              className="btn block"
+              style={{ marginTop: 8 }}
+              disabled={pending || !nu.email.trim()}
+              onClick={onCreateUser}
+            >
+              {pending ? "Creating…" : "Create account"}
+            </button>
+            <div className="demo-accts">
+              <button onClick={() => setShowNewUser(false)}>Cancel</button>
             </div>
           </div>
         </div>

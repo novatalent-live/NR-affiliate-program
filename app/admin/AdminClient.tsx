@@ -17,10 +17,9 @@ import {
   deleteCoupon,
 } from "./actions";
 
-type Page = "overview" | "affiliates" | "coupons" | "leaderboard";
+type Page = "affiliates" | "coupons" | "leaderboard";
 
 const MENU: { pg: Page; icon: string; label: string }[] = [
-  { pg: "overview", icon: "◇", label: "Overview" },
   { pg: "affiliates", icon: "⊞", label: "Affiliate CRM" },
   { pg: "coupons", icon: "▦", label: "Coupons" },
   { pg: "leaderboard", icon: "★", label: "Leaderboard" },
@@ -40,7 +39,7 @@ export default function AdminClient({
   assignments: CouponAssignment[];
 }) {
   const router = useRouter();
-  const [page, setPage] = useState<Page>("overview");
+  const [page, setPage] = useState<Page>("affiliates");
   const [toast, setToast] = useState("");
   const [inviteLink, setInviteLink] = useState<string | null>(null);
   const [syncing, setSyncing] = useState(false);
@@ -217,25 +216,6 @@ export default function AdminClient({
           </nav>
         </aside>
         <main className="main">
-          {page === "overview" && (
-            <section className="page active">
-              <div className="ph">
-                <div>
-                  <h1>Program overview</h1>
-                  <p>The health of Nova Recruiter Partners at a glance.</p>
-                </div>
-                <button className="btn sm" onClick={runSync} disabled={syncing}>
-                  {syncing ? "Syncing…" : "↻ Sync attribution"}
-                </button>
-              </div>
-              <div className="kpis">
-                <Kpi label="Active partners" value={affiliates.length} />
-                <Kpi label="Commissions to pay" value={fmt(totalPayout)} />
-                <Kpi label="Attributed clients" value={matchedClients} />
-              </div>
-            </section>
-          )}
-
           {page === "affiliates" && (
             <section className="page active">
               <div className="ph">
@@ -245,6 +225,9 @@ export default function AdminClient({
                 </div>
                 <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
                   <span className="tag grey">{affiliates.length} partners</span>
+                  <button className="btn sm" onClick={runSync} disabled={syncing}>
+                    {syncing ? "Syncing…" : "↻ Sync attribution"}
+                  </button>
                   <button className="btn sm" onClick={() => setShowNewUser(true)}>
                     + New account
                   </button>

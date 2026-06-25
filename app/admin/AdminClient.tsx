@@ -230,9 +230,7 @@ export default function AdminClient({
       <div className="app active">
         <aside className="side">
           <div className="who">
-            <div className="avatar" style={{ background: "linear-gradient(135deg,#E8C56B,#b8923a)" }}>
-              {(admin.full_name || "A")[0]?.toUpperCase()}
-            </div>
+            <div className="avatar">{(admin.full_name || "A")[0]?.toUpperCase()}</div>
             <div>
               <div className="nm">{admin.full_name || admin.email}</div>
               <div className="rl">Program Manager</div>

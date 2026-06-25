@@ -117,7 +117,7 @@ h1.title{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.035em;l
 .app.active{display:grid;grid-template-columns:248px 1fr}
 .side{border-right:1px solid var(--line);padding:22px 16px;background:var(--ink-2);min-height:100%}
 .side .who{display:flex;align-items:center;gap:11px;padding:10px;border-radius:12px;background:var(--panel);margin-bottom:18px}
-.avatar{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--teal-deep));display:grid;place-items:center;font-weight:800;color:#02110f}
+.avatar{width:40px;height:40px;border-radius:11px;background:radial-gradient(120% 120% at 30% 20%,rgba(21,214,198,.20),rgba(14,176,164,.05));border:1px solid var(--line-2);display:grid;place-items:center;font-weight:700;font-size:15px;color:var(--teal-bright)}
 .who .nm{font-weight:700;font-size:14px}
 .who .rl{color:var(--muted);font-size:12px}
 .menu{display:grid;gap:3px}

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import NovaMark from "./NovaMark";
 
 export default function AppTopbar({
   role,
@@ -22,7 +23,7 @@ export default function AppTopbar({
   return (
     <header className="topbar">
       <Link href="/" className="brand">
-        <div className="logo">N</div>Nova Recruiter <span className="sub">Partners</span>
+        <NovaMark className="logo" />Nova Recruiter <span className="sub">Partners</span>
       </Link>
       <div className="spacer" />
       {isAdmin && (

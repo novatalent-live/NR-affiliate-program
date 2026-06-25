@@ -5,13 +5,12 @@ import AppTopbar from "@/components/AppTopbar";
 import { fmt, NameCell } from "@/lib/ui";
 import type { AttributedClient, CouponAssignment, PlanTier, Profile } from "@/lib/types";
 
-type Page = "overview" | "referrals" | "earnings" | "contract";
+type Page = "overview" | "referrals" | "earnings";
 
 const MENU: { pg: Page; icon: string; label: string }[] = [
   { pg: "overview", icon: "◇", label: "Overview" },
   { pg: "referrals", icon: "↗", label: "My clients" },
   { pg: "earnings", icon: "€", label: "Earnings" },
-  { pg: "contract", icon: "▤", label: "Agreement" },
 ];
 
 const PLAN_TAG: Record<PlanTier, string> = {
@@ -215,49 +214,6 @@ export default function DashboardClient({
                         <td style={{ textAlign: "right", fontWeight: 700 }}>{fmt(r.payout)}</td>
                       </tr>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          {page === "contract" && (
-            <section className="page active">
-              <div className="ph">
-                <div>
-                  <h1>Partner agreement</h1>
-                  <p>Your partnership details.</p>
-                </div>
-              </div>
-              <div className="card center-card">
-                <table style={{ marginTop: 4 }}>
-                  <tbody>
-                    <tr>
-                      <td style={{ color: "var(--muted)" }}>Partner</td>
-                      <td style={{ textAlign: "right", fontWeight: 600 }}>{profile.full_name}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ color: "var(--muted)" }}>Company</td>
-                      <td style={{ textAlign: "right", fontWeight: 600 }}>
-                        {profile.company ?? "–"}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style={{ color: "var(--muted)" }}>Tier</td>
-                      <td style={{ textAlign: "right", fontWeight: 600 }}>{profile.tier}</td>
-                    </tr>
-                    <tr>
-                      <td style={{ color: "var(--muted)" }}>Affiliate code</td>
-                      <td style={{ textAlign: "right", fontWeight: 600 }}>
-                        {assignment?.promotion_code ?? "Not assigned"}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style={{ color: "var(--muted)" }}>Status</td>
-                      <td style={{ textAlign: "right" }}>
-                        <span className="tag green">{profile.status}</span>
-                      </td>
-                    </tr>
                   </tbody>
                 </table>
               </div>

@@ -21,15 +21,47 @@ export default function AccountPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setEmail(data.session?.user?.email ?? null);
-      setReady(true);
-    });
+    let cancelled = false;
+    async function init() {
+      // El enlace de invitación (recovery) llega como implicit grant: la sesión
+      // viene en el hash (#access_token&refresh_token). El cliente de @supabase/ssr
+      // va en modo PKCE y no procesa ese hash solo, así que lo hacemos a mano.
+      if (typeof window !== "undefined" && window.location.hash) {
+        const p = new URLSearchParams(window.location.hash.slice(1));
+        const err = p.get("error_description") || p.get("error");
+        const accessToken = p.get("access_token");
+        const refreshToken = p.get("refresh_token");
+        if (err) {
+          if (!cancelled)
+            setError(
+              "This link has expired or was already used. Ask your program manager for a new one.",
+            );
+        } else if (accessToken && refreshToken) {
+          await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+        }
+        // No dejar los tokens en la URL.
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      const { data } = await supabase.auth.getSession();
+      if (!cancelled) {
+        setEmail(data.session?.user?.email ?? null);
+        setReady(true);
+      }
+    }
+    init();
     const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setEmail(session?.user?.email ?? null);
-      setReady(true);
+      if (!cancelled) {
+        setEmail(session?.user?.email ?? null);
+        setReady(true);
+      }
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      sub.subscription.unsubscribe();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -72,8 +104,8 @@ export default function AccountPage() {
             ) : !email ? (
               <>
                 <p className="sub">
-                  You need an active session. Log in first, or open the invitation
-                  link your program manager shared with you.
+                  {error ||
+                    "You need an active session. Log in first, or open the invitation link your program manager shared with you."}
                 </p>
                 <Link className="btn block" href="/login" style={{ marginTop: 14 }}>
                   Go to login

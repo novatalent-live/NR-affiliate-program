@@ -20,6 +20,12 @@ export type WarehouseAttributionRow = {
   // Valor anual estimado del deal en EUR (solo se usa para la comisión
   // Enterprise = 20% anual). numeric -> postgres.js lo devuelve como string.
   annual_value_eur: number | string | null;
+  // Persona de contacto de la empresa cliente (representante principal). El
+  // affiliate la ve en su dashboard como "quién pagó con tu cupón".
+  contact_first_name: string | null;
+  contact_last_name: string | null;
+  contact_email: string | null;
+  contact_role: string | null;
 };
 
 export type WarehouseCouponRow = {
@@ -113,6 +119,15 @@ sub as (
   left join raw.stripe_recruiter_products prod
     on prod.id = coalesce(s.plan->>'product', s.items->'data'->0->'price'->>'product')
   order by s.customer, s.created desc nulls last
+),
+-- Representante principal de cada empresa = el de menor id (el más antiguo, que
+-- suele ser quien creó la cuenta). distinct on garantiza una sola persona por
+-- empresa para no multiplicar filas en la atribución.
+primary_rep as (
+  select distinct on (client_id)
+         client_id, first_name, last_name, email, role
+  from raw.recruiter_client_representative
+  order by client_id, id asc
 )
 select rc.id            as recruiter_client_id,
        rc.company_name  as company_name,
@@ -124,10 +139,15 @@ select rc.id            as recruiter_client_id,
        r.coupon_id,
        sub.plan_tier,
        sub.subscription_status,
-       sub.annual_value_eur
+       sub.annual_value_eur,
+       pr.first_name    as contact_first_name,
+       pr.last_name     as contact_last_name,
+       pr.email         as contact_email,
+       pr.role          as contact_role
 from ranked r
 join raw.recruiter_client rc on rc.provider_customer_id = r.stripe_customer_id
 left join sub on sub.customer = r.stripe_customer_id
+left join primary_rep pr on pr.client_id = rc.id
 where r.rn = 1
 `;
 

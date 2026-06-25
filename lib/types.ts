@@ -83,4 +83,10 @@ export type AttributedClient = {
   payout_amount: number; // EUR
   converted_at: string | null;
   last_synced_at: string;
+  // Persona concreta de la empresa que pagó con el cupón (representante
+  // principal del cliente en el warehouse). Datos personales: solo visibles
+  // para el affiliate dueño de la fila (RLS).
+  contact_name: string | null;
+  contact_email: string | null;
+  contact_role: string | null;
 };

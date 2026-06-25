@@ -291,6 +291,7 @@ export default function DashboardClient({
         <thead>
           <tr>
             <th>Company</th>
+            <th>Contact</th>
             <th>Plan</th>
             <th>Status</th>
             <th>Your commission</th>
@@ -302,6 +303,20 @@ export default function DashboardClient({
             <tr key={c.id}>
               <td>
                 <NameCell name={c.company_name || "Unknown company"} />
+              </td>
+              <td>
+                {c.contact_name ? (
+                  <div>
+                    <div>{c.contact_name}</div>
+                    {c.contact_email ? (
+                      <div style={{ color: "var(--muted)", fontSize: 12 }}>
+                        {c.contact_email}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : (
+                  <span style={{ color: "var(--muted)" }}>–</span>
+                )}
               </td>
               <td>
                 {c.plan_tier ? (

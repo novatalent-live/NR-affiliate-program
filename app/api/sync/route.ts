@@ -126,6 +126,11 @@ async function runSync() {
       payout_amount: payoutForClient(plan, annualValue),
       converted_at: r.converted_at,
       last_synced_at: now,
+      contact_name:
+        [r.contact_first_name, r.contact_last_name].filter(Boolean).join(" ") ||
+        null,
+      contact_email: r.contact_email ?? null,
+      contact_role: r.contact_role ?? null,
     };
   });
   if (enterpriseMissingValue > 0) {

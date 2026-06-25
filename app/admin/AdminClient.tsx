@@ -5,26 +5,22 @@ import { useRouter } from "next/navigation";
 import AppTopbar from "@/components/AppTopbar";
 import { fmt, NameCell, avColor, initials } from "@/lib/ui";
 import type {
-  Application,
   AttributedClient,
   CouponAssignment,
   CouponCatalogEntry,
   Profile,
 } from "@/lib/types";
 import {
-  approveApplication,
-  rejectApplication,
   assignCoupon,
   createUserManually,
   createCoupon,
   deleteCoupon,
 } from "./actions";
 
-type Page = "overview" | "applications" | "affiliates" | "coupons" | "leaderboard";
+type Page = "overview" | "affiliates" | "coupons" | "leaderboard";
 
 const MENU: { pg: Page; icon: string; label: string }[] = [
   { pg: "overview", icon: "◇", label: "Overview" },
-  { pg: "applications", icon: "⊕", label: "Applications" },
   { pg: "affiliates", icon: "⊞", label: "Affiliate CRM" },
   { pg: "coupons", icon: "▦", label: "Coupons" },
   { pg: "leaderboard", icon: "★", label: "Leaderboard" },
@@ -33,14 +29,12 @@ const MENU: { pg: Page; icon: string; label: string }[] = [
 export default function AdminClient({
   admin,
   affiliates,
-  applications,
   clients,
   catalog,
   assignments,
 }: {
   admin: Profile;
   affiliates: Profile[];
-  applications: Application[];
   clients: AttributedClient[];
   catalog: CouponCatalogEntry[];
   assignments: CouponAssignment[];
@@ -110,7 +104,6 @@ export default function AdminClient({
     [affiliates, clientsByAffiliate, assignmentByAffiliate],
   );
 
-  const pendingApps = applications.filter((a) => a.status === "pending");
   const totalPayout = clients.reduce(
     (a, c) => a + (c.affiliate_id ? c.payout_amount ?? 0 : 0),
     0,
@@ -119,27 +112,6 @@ export default function AdminClient({
   const leaderboard = [...rows].sort((a, b) => b.payout - a.payout);
 
   // --- acciones ---
-  function onApprove(id: string) {
-    startTransition(async () => {
-      const res = await approveApplication(id);
-      if (res.ok) {
-        setInviteLink(res.data.inviteLink);
-        showToast("Approved. Share the set-password link with the partner.");
-        router.refresh();
-      } else {
-        showToast("Could not approve: " + res.error);
-      }
-    });
-  }
-
-  function onReject(id: string) {
-    startTransition(async () => {
-      const res = await rejectApplication(id);
-      showToast(res.ok ? "Application declined" : "Error: " + res.error);
-      if (res.ok) router.refresh();
-    });
-  }
-
   function onAssign(affiliateId: string, promotionCodeId: string) {
     if (!promotionCodeId) return;
     startTransition(async () => {
@@ -240,11 +212,6 @@ export default function AdminClient({
             {MENU.map((m) => (
               <button key={m.pg} className={page === m.pg ? "on" : ""} onClick={() => setPage(m.pg)}>
                 <span className="mi">{m.icon}</span> {m.label}
-                {m.pg === "applications" && pendingApps.length > 0 && (
-                  <span className="tag amber" style={{ marginLeft: "auto", padding: "1px 8px" }}>
-                    {pendingApps.length}
-                  </span>
-                )}
               </button>
             ))}
           </nav>
@@ -265,133 +232,6 @@ export default function AdminClient({
                 <Kpi label="Active partners" value={affiliates.length} />
                 <Kpi label="Commissions to pay" value={fmt(totalPayout)} />
                 <Kpi label="Attributed clients" value={matchedClients} />
-                <Kpi label="Pending applications" value={pendingApps.length} />
-              </div>
-              <div className="card" style={{ marginTop: 20 }}>
-                <div className="chead">
-                  <h3>Pending applications</h3>
-                  <button className="btn ghost sm" onClick={() => setPage("applications")}>
-                    Review all
-                  </button>
-                </div>
-                {pendingApps.length === 0 ? (
-                  <p className="csub" style={{ margin: 0 }}>
-                    No pending applications 🎉
-                  </p>
-                ) : (
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Applicant</th>
-                        <th>Company</th>
-                        <th>Reach</th>
-                        <th></th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {pendingApps.slice(0, 4).map((a) => (
-                        <tr key={a.id}>
-                          <td>
-                            <NameCell name={a.name} sub={a.email} />
-                          </td>
-                          <td style={{ color: "var(--muted)" }}>{a.company ?? "–"}</td>
-                          <td>{a.reach ?? "–"}</td>
-                          <td style={{ textAlign: "right" }}>
-                            <button
-                              className="btn sm"
-                              disabled={pending}
-                              onClick={() => onApprove(a.id)}
-                            >
-                              Approve
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
-              </div>
-            </section>
-          )}
-
-          {page === "applications" && (
-            <section className="page active">
-              <div className="ph">
-                <div>
-                  <h1>Applications</h1>
-                  <p>Approving an applicant provisions their partner account.</p>
-                </div>
-              </div>
-              <div className="card">
-                {applications.length === 0 ? (
-                  <p className="csub" style={{ margin: 0 }}>
-                    No applications yet.
-                  </p>
-                ) : (
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Applicant</th>
-                        <th>Role</th>
-                        <th>Reach</th>
-                        <th>Background &amp; plan</th>
-                        <th>Decision</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {applications.map((a) => (
-                        <tr
-                          key={a.id}
-                          style={{ opacity: a.status === "pending" ? 1 : 0.5 }}
-                        >
-                          <td>
-                            <NameCell name={a.name} sub={a.email} />
-                          </td>
-                          <td>{a.role ?? "–"}</td>
-                          <td>{a.reach ?? "–"}</td>
-                          <td style={{ maxWidth: 300 }}>
-                            <div style={{ fontSize: 13, marginBottom: 4 }}>{a.bg ?? "–"}</div>
-                            {a.linkedin && (
-                              <a
-                                href={`https://${a.linkedin.replace(/^https?:\/\//, "")}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="tag teal"
-                                style={{ padding: "2px 8px", fontSize: 11 }}
-                              >
-                                in · LinkedIn ↗
-                              </a>
-                            )}
-                          </td>
-                          <td>
-                            {a.status === "pending" ? (
-                              <div style={{ display: "flex", gap: 8 }}>
-                                <button
-                                  className="btn sm"
-                                  disabled={pending}
-                                  onClick={() => onApprove(a.id)}
-                                >
-                                  Approve
-                                </button>
-                                <button
-                                  className="btn danger sm"
-                                  disabled={pending}
-                                  onClick={() => onReject(a.id)}
-                                >
-                                  Decline
-                                </button>
-                              </div>
-                            ) : a.status === "approved" ? (
-                              <span className="tag green">Approved ✓</span>
-                            ) : (
-                              <span className="tag grey">Declined</span>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                )}
               </div>
             </section>
           )}
